@@ -92,17 +92,18 @@ body {
   background: var(--white);
   -webkit-font-smoothing: antialiased;
 }
-html[lang="fr"] body { font-family: var(--font-fr); line-height: 1.6; }
+:is(html[lang="fr"], html[lang="de"]) body { font-family: var(--font-fr); line-height: 1.6; }
+html[lang="de"] body { overflow-wrap: break-word; }
 svg { display: block; }
 a { color: inherit; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.3; font-weight: 800; }
-html[lang="fr"] :is(h1, h2, h3) { font-family: var(--font-brand); font-weight: 700; }
+:is(html[lang="fr"], html[lang="de"]) :is(h1, h2, h3) { font-family: var(--font-brand); font-weight: 700; }
 p { margin: 0; }
 [hidden] { display: none !important; }
 .latin { font-family: var(--font-brand); }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-html[lang="ar"] .only-fr, html[lang="fr"] .only-ar { display: none; }
+html:not([lang="ar"]) .only-ar, html:not([lang="fr"]) .only-fr, html:not([lang="de"]) .only-de { display: none; }
 
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 16px; }
 .section { padding-block: 64px; }
@@ -154,12 +155,36 @@ html[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
 }
 .header .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--header-h); }
 .header-actions { display: flex; align-items: center; gap: 8px; }
-.lang-btn {
-  min-height: 44px; min-width: 52px; padding: 4px 14px;
-  border: 1.5px solid var(--black); border-radius: 999px; background: var(--white); color: var(--black);
-  font-family: var(--font-brand); font-weight: 700; font-size: .9rem; cursor: pointer;
+.lang-switch {
+  display: inline-flex; padding: 3px; gap: 2px;
+  border: 1.5px solid var(--black); border-radius: 999px; background: var(--white);
 }
+.lang-btn {
+  min-height: 38px; min-width: 38px; padding: 0 8px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--black);
+  font-family: var(--font-brand); font-weight: 700; font-size: .85rem; cursor: pointer;
+}
+.lang-btn[lang="ar"] { font-family: var(--font-ar); font-size: 1rem; }
 .lang-btn:hover { background: var(--beige); }
+.lang-btn[aria-pressed="true"] { background: var(--black); color: var(--white); }
+@media (min-width: 960px) and (max-width: 1199px) {
+  html:not([lang="ar"]) .nav { gap: 12px; }
+  html:not([lang="ar"]) .nav a { font-size: .88rem; }
+  .lang-btn { min-width: 32px; padding: 0 4px; }
+  .header .container { gap: 10px; }
+  html:not([lang="ar"]) .header-cta { padding-inline: 14px; }
+}
+@media (max-width: 380px) {
+  .header .container { gap: 6px; }
+  .lang-switch { padding: 2px; gap: 0; }
+  .lang-btn { min-width: 34px; padding: 0 5px; }
+}
+@media (max-width: 345px) {
+  .logo { gap: 5px; }
+  .logo svg { width: 28px; height: 28px; }
+  .logo-text { font-size: 1.1rem; }
+  .menu-btn { width: 40px; }
+}
 .menu-btn {
   width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
@@ -522,6 +547,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
   .nav { position: static; display: flex; flex-direction: row; gap: 24px; padding: 0; border: 0; background: transparent; box-shadow: none; }
   .nav a { padding: 0; border: 0; font-size: .95rem; display: inline-flex; align-items: center; }
   .nav .btn { display: none; }
+  .header-cta { white-space: nowrap; }
   .header-cta { display: inline-flex; }
   .hero { padding-block: 96px; }
   .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 64px; }
@@ -568,7 +594,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 
 <!--
   الترجمة: النص العربي داخل العنصر، والفرنسي في الخاصية data-fr (يقبل HTML).
-  data-fr-ph = placeholder بالفرنسية. النصوص الطويلة (النوافذ القانونية) في كتلتين: .only-ar و .only-fr
+  data-fr-ph = placeholder بالفرنسية. data-de = النص بالألمانية (و data-de-aria / data-de-alt). النصوص الطويلة (النوافذ القانونية) في ثلاث كتل: .only-ar و .only-fr و .only-de
 -->
 
 <!-- =========================================================
@@ -582,20 +608,24 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
     </a>
 
     <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
-      <a href="#why" data-fr="Pourquoi nous">لماذا نحن</a>
-      <a href="#method" data-fr="Notre méthode">طريقتنا</a>
-      <a href="#program" data-fr="Programme">البرنامج</a>
-      <a href="#story" data-fr="Mon histoire">قصتي</a>
-      <a href="#offers" data-fr="Nos offres">العروض</a>
-      <a href="#how" data-fr="Comment ça marche">كيف نشتغل</a>
-      <a href="#faq" data-fr="FAQ">الأسئلة الشائعة</a>
-      <a href="#register" class="btn btn--primary" data-fr="Cours d'essai gratuit">احجز حصة مجانية</a>
+      <a href="#why" data-fr="Pourquoi nous" data-de="Vorteile">لماذا نحن</a>
+      <a href="#method" data-fr="Notre méthode" data-de="Methode">طريقتنا</a>
+      <a href="#program" data-fr="Programme" data-de="Programm">البرنامج</a>
+      <a href="#story" data-fr="Mon histoire" data-de="Geschichte">قصتي</a>
+      <a href="#offers" data-fr="Nos offres" data-de="Angebote">العروض</a>
+      <a href="#how" data-fr="Comment ça marche" data-de="Ablauf">كيف نشتغل</a>
+      <a href="#faq" data-fr="FAQ" data-de="FAQ">الأسئلة الشائعة</a>
+      <a href="#register" class="btn btn--primary" data-fr="Cours d'essai gratuit" data-de="Gratis-Probestunde">احجز حصة مجانية</a>
     </nav>
 
     <div class="header-actions">
-      <button class="lang-btn" id="langBtn" type="button" lang="fr" aria-label="Passer en français">FR</button>
-      <a href="#register" class="btn btn--primary btn--sm header-cta" data-fr="Cours d'essai gratuit">احجز حصة مجانية</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" data-fr-aria="Menu" aria-expanded="false" aria-controls="nav">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="اللغة / Langue / Sprache">
+        <button class="lang-btn" type="button" data-lang="ar" lang="ar" aria-label="العربية" aria-pressed="true">ع</button>
+        <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button class="lang-btn" type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+      </div>
+      <a href="#register" class="btn btn--primary btn--sm header-cta" data-fr="Cours d'essai gratuit" data-de="Gratis-Probestunde">احجز حصة مجانية</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" data-fr-aria="Menu" data-de-aria="Menü" aria-expanded="false" aria-controls="nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -610,17 +640,17 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="hero-tag" data-fr="Votre chemin vers l'Allemagne">طريقك إلى ألمانيا</span>
-      <h1 data-fr="Apprenez l'allemand avec des professeurs allemands, <span class='accent'>de A1 à B1</span>">
+      <span class="hero-tag" data-fr="Votre chemin vers l'Allemagne" data-de="Dein Weg nach Deutschland">طريقك إلى ألمانيا</span>
+      <h1 data-fr="Apprenez l'allemand avec des professeurs allemands, <span class='accent'>de A1 à B1</span>" data-de="Lerne Deutsch mit deutschen Lehrkräften, <span class='accent'>von A1 bis B1</span>">
         تعلّم الألمانية مع أساتذة ألمان، <span class="accent">من <span class="latin">A1</span> إلى <span class="latin">B1</span></span>
       </h1>
-      <p class="hero-sub" data-fr="Des cours en direct en ligne, en petits groupes, pour préparer vos études, votre travail ou votre Ausbildung en Allemagne.">
+      <p class="hero-sub" data-fr="Des cours en direct en ligne, en petits groupes, pour préparer vos études, votre travail ou votre Ausbildung en Allemagne." data-de="Live-Unterricht online in kleinen Gruppen – zur Vorbereitung auf Studium, Arbeit oder Ausbildung in Deutschland.">
         حصص مباشرة أونلاين في مجموعات صغيرة، لتستعد للدراسة أو العمل أو الـ<span class="latin">Ausbildung</span> في ألمانيا.
       </p>
       <div class="hero-btns">
-        <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Réservez votre cours d'essai gratuit">احجز حصتك التجريبية المجانية</a>
+        <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Réservez votre cours d'essai gratuit" data-de="Buche deine kostenlose Probestunde">احجز حصتك التجريبية المجانية</a>
         <a href="#program" class="btn btn--outline">
-          <span data-fr="Découvrir le programme">اكتشف البرنامج</span>
+          <span data-fr="Découvrir le programme" data-de="Programm entdecken">اكتشف البرنامج</span>
           <svg class="dir-arrow" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
@@ -642,38 +672,38 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="section section--beige" id="why">
   <div class="container">
     <div class="section-head">
-      <h2 data-fr="Pourquoi Sprachweg ?">لماذا <span class="latin">Sprachweg</span>؟</h2>
+      <h2 data-fr="Pourquoi Sprachweg ?" data-de="Warum Sprachweg?">لماذا <span class="latin">Sprachweg</span>؟</h2>
     </div>
     <div class="features">
       <article class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path class="hl" d="M9 21h6"/></svg></div>
-        <h3 data-fr="Professeurs allemands qualifiés">أساتذة ألمان متخصصون</h3>
-        <p data-fr="Vous apprenez avec des professeurs dont l'allemand est la langue maternelle.">تتعلّم مع أساتذة لغتهم الأم هي الألمانية.</p>
+        <h3 data-fr="Professeurs allemands qualifiés" data-de="Qualifizierte deutsche Lehrkräfte">أساتذة ألمان متخصصون</h3>
+        <p data-fr="Vous apprenez avec des professeurs dont l'allemand est la langue maternelle." data-de="Du lernst mit Lehrkräften, deren Muttersprache Deutsch ist.">تتعلّم مع أساتذة لغتهم الأم هي الألمانية.</p>
       </article>
       <article class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5"/><path class="hl" d="M14 15.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2 6 5"/></svg></div>
-        <h3 data-fr="Groupes à effectif limité">مجموعات محدودة العدد</h3>
-        <p data-fr="Peu d'étudiants par groupe, pour que chacun puisse parler.">عدد محدود في كل فوج، ليجد كل طالب فرصته للكلام.</p>
+        <h3 data-fr="Groupes à effectif limité" data-de="Kleine Gruppen">مجموعات محدودة العدد</h3>
+        <p data-fr="Peu d'étudiants par groupe, pour que chacun puisse parler." data-de="Wenige Teilnehmende pro Gruppe, damit alle zu Wort kommen.">عدد محدود في كل فوج، ليجد كل طالب فرصته للكلام.</p>
       </article>
       <article class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path class="hl" d="M8 10h8M8 13h5"/></svg></div>
-        <h3 data-fr="Accompagnement en darija">دعم بالدارجة</h3>
-        <p data-fr="Une question ? On vous répond en darija.">عندك سؤال؟ نجاوبك بالدارجة.</p>
+        <h3 data-fr="Accompagnement en darija" data-de="Betreuung auf Darija">دعم بالدارجة</h3>
+        <p data-fr="Une question ? On vous répond en darija." data-de="Du hast eine Frage? Wir antworten dir auf Darija.">عندك سؤال؟ نجاوبك بالدارجة.</p>
       </article>
       <article class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/><path class="hl" d="M8 16l2 2 4-4"/></svg></div>
-        <h3 data-fr="Préparation Goethe &amp; telc">تحضير لامتحانات <span class="latin">Goethe</span> و<span class="latin">telc</span></h3>
-        <p data-fr="Une préparation ciblée aux examens officiels.">تحضير موجّه للامتحانات الرسمية.</p>
+        <h3 data-fr="Préparation Goethe &amp; telc" data-de="Vorbereitung auf Goethe &amp; telc">تحضير لامتحانات <span class="latin">Goethe</span> و<span class="latin">telc</span></h3>
+        <p data-fr="Une préparation ciblée aux examens officiels." data-de="Gezielte Vorbereitung auf die offiziellen Prüfungen.">تحضير موجّه للامتحانات الرسمية.</p>
       </article>
       <article class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path class="hl" d="M9 2h6"/></svg></div>
-        <h3 data-fr="Examen blanc à la fin de chaque niveau">امتحان تجريبي في نهاية كل مستوى</h3>
-        <p data-fr="Pour connaître votre vrai niveau avant de passer au suivant.">لتعرف مستواك الحقيقي قبل الانتقال إلى المستوى التالي.</p>
+        <h3 data-fr="Examen blanc à la fin de chaque niveau" data-de="Probeprüfung am Ende jedes Niveaus">امتحان تجريبي في نهاية كل مستوى</h3>
+        <p data-fr="Pour connaître votre vrai niveau avant de passer au suivant." data-de="Damit du dein echtes Niveau kennst, bevor es weitergeht.">لتعرف مستواك الحقيقي قبل الانتقال إلى المستوى التالي.</p>
       </article>
       <article class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="hl" d="M10 14.5l1.5 1.5 3-3"/></svg></div>
-        <h3 data-fr="Cours d'essai gratuit">حصة تجريبية مجانية</h3>
-        <p data-fr="Essayez avant de vous inscrire, sans engagement.">جرّب قبل التسجيل، بدون أي التزام.</p>
+        <h3 data-fr="Cours d'essai gratuit" data-de="Kostenlose Probestunde">حصة تجريبية مجانية</h3>
+        <p data-fr="Essayez avant de vous inscrire, sans engagement." data-de="Probier es aus, bevor du dich anmeldest – unverbindlich.">جرّب قبل التسجيل، بدون أي التزام.</p>
       </article>
     </div>
   </div>
@@ -687,88 +717,88 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 
     <!-- 1) العنوان والمقدمة -->
     <div class="section-head method-head reveal">
-      <h2 data-fr="100 % allemand dès le premier cours <span aria-hidden='true'>🇩🇪</span>">ألمانية 100% من الحصة الأولى <span aria-hidden="true">🇩🇪</span></h2>
-      <p class="method-sub" data-fr="Apprends l'allemand comme tu as appris ta langue maternelle : avec des images, des gestes et la parole, sans traduction.">تعلّم الألمانية كما تعلّمت لغتك الأم: بالصور والحركات والكلام، بدون ترجمة.</p>
-      <p data-fr="Chez Sprachweg, le professeur allemand te parle uniquement en allemand dès le premier jour. Pas de panique, tu ne seras pas perdu ! Il t'explique tout avec des images, des gestes et des exemples, étape par étape, jusqu'à ce que tu comprennes par toi-même.">في <span dir="ltr">Sprachweg</span>، الأستاذ الألماني يتكلم معك بالألمانية فقط من اليوم الأول. لا تقلق، لن تضيع! يشرح لك كل شيء بالصور والحركات والأمثلة، خطوة بخطوة، حتى تفهم وحدك.</p>
+      <h2 data-fr="100 % allemand dès le premier cours <span aria-hidden='true'>🇩🇪</span>" data-de="100 % Deutsch ab der ersten Stunde <span aria-hidden='true'>🇩🇪</span>">ألمانية 100% من الحصة الأولى <span aria-hidden="true">🇩🇪</span></h2>
+      <p class="method-sub" data-fr="Apprends l'allemand comme tu as appris ta langue maternelle : avec des images, des gestes et la parole, sans traduction." data-de="Lerne Deutsch so, wie du deine Muttersprache gelernt hast: mit Bildern, Gesten und Sprechen – ohne Übersetzung.">تعلّم الألمانية كما تعلّمت لغتك الأم: بالصور والحركات والكلام، بدون ترجمة.</p>
+      <p data-fr="Chez Sprachweg, le professeur allemand te parle uniquement en allemand dès le premier jour. Pas de panique, tu ne seras pas perdu ! Il t'explique tout avec des images, des gestes et des exemples, étape par étape, jusqu'à ce que tu comprennes par toi-même." data-de="Bei Sprachweg spricht die deutsche Lehrkraft vom ersten Tag an nur Deutsch mit dir. Keine Panik, du bist nicht verloren! Sie erklärt dir alles mit Bildern, Gesten und Beispielen, Schritt für Schritt, bis du es selbst verstehst.">في <span dir="ltr">Sprachweg</span>، الأستاذ الألماني يتكلم معك بالألمانية فقط من اليوم الأول. لا تقلق، لن تضيع! يشرح لك كل شيء بالصور والحركات والأمثلة، خطوة بخطوة، حتى تفهم وحدك.</p>
     </div>
 
     <!-- 2) كيف تتعلم معنا؟ — 3 خطوات -->
-    <h3 class="method-h3 reveal" data-fr="Comment tu apprends avec nous ?">كيف تتعلم معنا؟</h3>
+    <h3 class="method-h3 reveal" data-fr="Comment tu apprends avec nous ?" data-de="Wie lernst du bei uns?">كيف تتعلم معنا؟</h3>
     <ol class="m-steps">
       <li class="m-step reveal">
         <div class="m-step-top">
           <span class="m-num">1</span>
           <span class="m-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="hl" cx="12" cy="12" r="3"/></svg></span>
         </div>
-        <h4 data-fr="Tu écoutes et tu vois">تسمع وترى</h4>
-        <p data-fr="Le professeur dit le mot et te montre son sens avec une image ou un geste.">الأستاذ يقول الكلمة ويُريك معناها بصورة أو حركة.</p>
+        <h4 data-fr="Tu écoutes et tu vois" data-de="Du hörst und siehst">تسمع وترى</h4>
+        <p data-fr="Le professeur dit le mot et te montre son sens avec une image ou un geste." data-de="Die Lehrkraft sagt das Wort und zeigt dir seine Bedeutung mit einem Bild oder einer Geste.">الأستاذ يقول الكلمة ويُريك معناها بصورة أو حركة.</p>
       </li>
       <li class="m-step reveal">
         <div class="m-step-top">
           <span class="m-num">2</span>
           <span class="m-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/><path class="hl" d="M12 7v3M10.5 8.5h3"/></svg></span>
         </div>
-        <h4 data-fr="Tu comprends seul">تفهم وحدك</h4>
-        <p data-fr="Ton cerveau relie directement le mot à son sens, sans passer par l'arabe ou le français.">دماغك يربط الكلمة بمعناها مباشرة، بدون أن تمر بالعربية.</p>
+        <h4 data-fr="Tu comprends seul" data-de="Du verstehst selbst">تفهم وحدك</h4>
+        <p data-fr="Ton cerveau relie directement le mot à son sens, sans passer par l'arabe ou le français." data-de="Dein Gehirn verbindet das Wort direkt mit seiner Bedeutung – ohne Umweg über Arabisch oder Französisch.">دماغك يربط الكلمة بمعناها مباشرة، بدون أن تمر بالعربية.</p>
       </li>
       <li class="m-step reveal">
         <div class="m-step-top">
           <span class="m-num">3</span>
           <span class="m-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path class="hl" d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
         </div>
-        <h4 data-fr="Tu parles">تتكلم</h4>
-        <p data-fr="Tu répètes, tu réponds et tu parles dès le premier cours. La grammaire, tu la comprends par les exemples, pas par cœur.">تعاود، تجاوب، وتتكلم من الحصة الأولى. والقواعد تفهمها من الأمثلة، وليس بالحفظ.</p>
+        <h4 data-fr="Tu parles" data-de="Du sprichst">تتكلم</h4>
+        <p data-fr="Tu répètes, tu réponds et tu parles dès le premier cours. La grammaire, tu la comprends par les exemples, pas par cœur." data-de="Du wiederholst, antwortest und sprichst schon in der ersten Stunde. Die Grammatik verstehst du über Beispiele, nicht durch Auswendiglernen.">تعاود، تجاوب، وتتكلم من الحصة الأولى. والقواعد تفهمها من الأمثلة، وليس بالحفظ.</p>
       </li>
     </ol>
 
     <!-- 3) لماذا هذه الطريقة ناجحة؟ — 4 فوائد -->
-    <h3 class="method-h3 reveal" data-fr="Pourquoi cette méthode fonctionne ?">لماذا هذه الطريقة ناجحة؟</h3>
+    <h3 class="method-h3 reveal" data-fr="Pourquoi cette méthode fonctionne ?" data-de="Warum funktioniert diese Methode?">لماذا هذه الطريقة ناجحة؟</h3>
     <div class="m-benefits">
       <div class="m-benefit reveal">
         <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 01-1-9.9A6 6 0 0117.7 7 4.5 4.5 0 0117 18z"/><path class="hl" d="M9 21h.01M6 22.5h.01"/></svg></span>
         <div>
-          <h4 data-fr="Tu penses en allemand">تفكّر بالألمانية</h4>
-          <p data-fr="Sans traduire, tu comprends et tu parles plus vite.">حين لا تترجم، تصبح أسرع في الفهم والكلام.</p>
+          <h4 data-fr="Tu penses en allemand" data-de="Du denkst auf Deutsch">تفكّر بالألمانية</h4>
+          <p data-fr="Sans traduire, tu comprends et tu parles plus vite." data-de="Ohne zu übersetzen, verstehst und sprichst du schneller.">حين لا تترجم، تصبح أسرع في الفهم والكلام.</p>
         </div>
       </div>
       <div class="m-benefit reveal">
         <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle class="hl" cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
         <div>
-          <h4 data-fr="Tu retiens mieux">تتذكر أكثر</h4>
-          <p data-fr="Un mot associé à une image ou un geste reste plus longtemps en mémoire.">الكلمة المرتبطة بصورة أو حركة تبقى في الذاكرة مدة أطول.</p>
+          <h4 data-fr="Tu retiens mieux" data-de="Du merkst dir mehr">تتذكر أكثر</h4>
+          <p data-fr="Un mot associé à une image ou un geste reste plus longtemps en mémoire." data-de="Ein Wort, das mit einem Bild oder einer Geste verbunden ist, bleibt länger im Gedächtnis.">الكلمة المرتبطة بصورة أو حركة تبقى في الذاكرة مدة أطول.</p>
         </div>
       </div>
       <div class="m-benefit reveal">
         <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path class="hl" d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span>
         <div>
-          <h4 data-fr="Chaque minute en allemand">كل دقيقة بالألمانية</h4>
-          <p data-fr="Tu écoutes et tu parles bien plus que dans un cours expliqué dans ta langue.">تسمع وتتكلم أكثر بكثير من درس يُشرح بالعربية.</p>
+          <h4 data-fr="Chaque minute en allemand" data-de="Jede Minute auf Deutsch">كل دقيقة بالألمانية</h4>
+          <p data-fr="Tu écoutes et tu parles bien plus que dans un cours expliqué dans ta langue." data-de="Du hörst und sprichst viel mehr als in einem Kurs, der in deiner Sprache erklärt wird.">تسمع وتتكلم أكثر بكثير من درس يُشرح بالعربية.</p>
         </div>
       </div>
       <div class="m-benefit reveal">
         <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/><path class="hl" d="M7 15h10"/></svg></span>
         <div>
-          <h4 data-fr="Une méthode scientifiquement reconnue">طريقة مثبتة علميًا</h4>
-          <p data-fr="C'est aussi l'approche utilisée au Goethe-Institut.">وهي نفس طريقة التعليم المعتمدة في <span dir="ltr">Goethe-Institut</span>.</p>
+          <h4 data-fr="Une méthode scientifiquement reconnue" data-de="Eine wissenschaftlich anerkannte Methode">طريقة مثبتة علميًا</h4>
+          <p data-fr="C'est aussi l'approche utilisée au Goethe-Institut." data-de="Diesen Ansatz nutzt auch das Goethe-Institut.">وهي نفس طريقة التعليم المعتمدة في <span dir="ltr">Goethe-Institut</span>.</p>
         </div>
       </div>
     </div>
 
     <!-- 4) خايف ما تفهمش؟ -->
     <div class="m-reassure reveal">
-      <h3 data-fr="Peur de ne pas comprendre ? <span aria-hidden='true'>🤔</span>">خايف ما تفهمش؟ <span aria-hidden="true">🤔</span></h3>
-      <p data-fr="C'est normal, tout le monde se pose la question ! Le professeur commence de zéro, doucement, avec des mots simples et des images claires. Après quelques cours, tu seras surpris de tout ce que tu comprends. Et pour l'organisation, les horaires et tes questions, on te répond en darija pour que tu sois toujours à l'aise.">عادي، هذا سؤال يطرحه الجميع! الأستاذ يبدأ معك من الصفر وبالشوية، بكلمات بسيطة وصور واضحة. وبعد حصص قليلة ستتفاجأ بنفسك كيف تفهم. وكل ما يخص التنظيم والمواعيد والأسئلة نجاوبك عليه بالدارجة، حتى تكون مرتاح دائمًا.</p>
+      <h3 data-fr="Peur de ne pas comprendre ? <span aria-hidden='true'>🤔</span>" data-de="Angst, nichts zu verstehen? <span aria-hidden='true'>🤔</span>">خايف ما تفهمش؟ <span aria-hidden="true">🤔</span></h3>
+      <p data-fr="C'est normal, tout le monde se pose la question ! Le professeur commence de zéro, doucement, avec des mots simples et des images claires. Après quelques cours, tu seras surpris de tout ce que tu comprends. Et pour l'organisation, les horaires et tes questions, on te répond en darija pour que tu sois toujours à l'aise." data-de="Das ist normal – diese Frage stellt sich jeder! Die Lehrkraft fängt bei null an, langsam, mit einfachen Wörtern und klaren Bildern. Nach ein paar Stunden wirst du überrascht sein, wie viel du verstehst. Und bei Organisation, Uhrzeiten und deinen Fragen antworten wir dir auf Darija, damit du dich immer wohlfühlst.">عادي، هذا سؤال يطرحه الجميع! الأستاذ يبدأ معك من الصفر وبالشوية، بكلمات بسيطة وصور واضحة. وبعد حصص قليلة ستتفاجأ بنفسك كيف تفهم. وكل ما يخص التنظيم والمواعيد والأسئلة نجاوبك عليه بالدارجة، حتى تكون مرتاح دائمًا.</p>
     </div>
 
     <!-- 5) الشريط الأسود -->
     <div class="m-banner reveal">
-      <p data-fr="En cours : <mark>100 % allemand</mark> avec un professeur allemand.">داخل الحصة: <mark>ألمانية 100%</mark> مع أستاذ ألماني.</p>
-      <p data-fr="En dehors : accompagnement et soutien <mark>en darija</mark>.">خارج الحصة: مرافقة ودعم <mark>بالدارجة</mark>.</p>
+      <p data-fr="En cours : <mark>100 % allemand</mark> avec un professeur allemand." data-de="Im Unterricht: <mark>100 % Deutsch</mark> mit einer deutschen Lehrkraft.">داخل الحصة: <mark>ألمانية 100%</mark> مع أستاذ ألماني.</p>
+      <p data-fr="En dehors : accompagnement et soutien <mark>en darija</mark>." data-de="Außerhalb: Betreuung und Unterstützung <mark>auf Darija</mark>.">خارج الحصة: مرافقة ودعم <mark>بالدارجة</mark>.</p>
     </div>
 
     <!-- 6) زر الحجز -->
     <div class="m-cta reveal">
-      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Essaie toi-même : réserve ton cours d'essai gratuit">جرّب بنفسك: احجز حصتك التجريبية المجانية</a>
+      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Essaie toi-même : réserve ton cours d'essai gratuit" data-de="Probier es selbst: Buche deine kostenlose Probestunde">جرّب بنفسك: احجز حصتك التجريبية المجانية</a>
     </div>
   </div>
 </section>
@@ -779,33 +809,33 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="section" id="program">
   <div class="container">
     <div class="section-head">
-      <h2 data-fr="Le programme">البرنامج</h2>
-      <p data-fr="Un parcours clair en trois niveaux, de A1 à B1.">مسار واضح من ثلاثة مستويات، من <span class="latin">A1</span> إلى <span class="latin">B1</span>.</p>
+      <h2 data-fr="Le programme" data-de="Das Programm">البرنامج</h2>
+      <p data-fr="Un parcours clair en trois niveaux, de A1 à B1." data-de="Ein klarer Weg in drei Niveaus, von A1 bis B1.">مسار واضح من ثلاثة مستويات، من <span class="latin">A1</span> إلى <span class="latin">B1</span>.</p>
     </div>
     <div class="program">
       <article class="level-card">
         <div class="level-code">A1</div>
-        <h3 data-fr="Débutant">المبتدئ</h3>
-        <span class="dur" data-fr="2 mois">شهران</span>
-        <p data-fr="Les bases : se présenter, les phrases du quotidien, comprendre des questions simples.">الأساسيات: التعريف بنفسك، جمل الحياة اليومية، وفهم الأسئلة البسيطة.</p>
+        <h3 data-fr="Débutant" data-de="Anfänger">المبتدئ</h3>
+        <span class="dur" data-fr="2 mois" data-de="2 Monate">شهران</span>
+        <p data-fr="Les bases : se présenter, les phrases du quotidien, comprendre des questions simples." data-de="Die Grundlagen: dich vorstellen, Sätze für den Alltag, einfache Fragen verstehen.">الأساسيات: التعريف بنفسك، جمل الحياة اليومية، وفهم الأسئلة البسيطة.</p>
       </article>
       <article class="level-card">
         <div class="level-code">A2</div>
-        <h3 data-fr="Élémentaire">الأساسي</h3>
-        <span class="dur" data-fr="2 mois">شهران</span>
-        <p data-fr="Se débrouiller dans les situations courantes : courses, rendez-vous, démarches.">التعامل مع المواقف اليومية: التسوق، المواعيد، والإجراءات البسيطة.</p>
+        <h3 data-fr="Élémentaire" data-de="Grundstufe">الأساسي</h3>
+        <span class="dur" data-fr="2 mois" data-de="2 Monate">شهران</span>
+        <p data-fr="Se débrouiller dans les situations courantes : courses, rendez-vous, démarches." data-de="Alltagssituationen meistern: Einkaufen, Termine, Behördengänge.">التعامل مع المواقف اليومية: التسوق، المواعيد، والإجراءات البسيطة.</p>
       </article>
       <article class="level-card">
         <div class="level-code">B1</div>
-        <h3 data-fr="Intermédiaire">المتوسط</h3>
-        <span class="dur" data-fr="2 mois">شهران</span>
-        <p data-fr="Parler avec plus d'autonomie, pour les études, le travail et l'Ausbildung.">الحديث باستقلالية أكبر في مواضيع الدراسة والعمل والـ<span class="latin">Ausbildung</span>.</p>
+        <h3 data-fr="Intermédiaire" data-de="Mittelstufe">المتوسط</h3>
+        <span class="dur" data-fr="2 mois" data-de="2 Monate">شهران</span>
+        <p data-fr="Parler avec plus d'autonomie, pour les études, le travail et l'Ausbildung." data-de="Selbstständiger sprechen – für Studium, Arbeit und Ausbildung.">الحديث باستقلالية أكبر في مواضيع الدراسة والعمل والـ<span class="latin">Ausbildung</span>.</p>
       </article>
     </div>
     <div class="program-info">
-      <div><span class="dot"></span><p data-fr="Cours <strong>en direct en ligne</strong>, en vidéo avec le professeur.">حصص <strong>مباشرة أونلاين</strong> بالفيديو مع الأستاذ.</p></div>
-      <div><span class="dot"></span><p data-fr="<strong>Petits groupes</strong> pour participer à chaque séance.">في <strong>مجموعات صغيرة</strong> لتشارك في كل حصة.</p></div>
-      <div><span class="dot"></span><p data-fr="Indiquez-nous <strong>l'horaire qui vous convient</strong> lors de l'inscription.">أخبرنا <strong>بالوقت المناسب لك</strong> عند التسجيل.</p></div>
+      <div><span class="dot"></span><p data-fr="Cours <strong>en direct en ligne</strong>, en vidéo avec le professeur." data-de="Unterricht <strong>live online</strong>, per Video mit der Lehrkraft.">حصص <strong>مباشرة أونلاين</strong> بالفيديو مع الأستاذ.</p></div>
+      <div><span class="dot"></span><p data-fr="<strong>Petits groupes</strong> pour participer à chaque séance." data-de="<strong>Kleine Gruppen</strong>, damit du in jeder Stunde mitmachen kannst.">في <strong>مجموعات صغيرة</strong> لتشارك في كل حصة.</p></div>
+      <div><span class="dot"></span><p data-fr="Indiquez-nous <strong>l'horaire qui vous convient</strong> lors de l'inscription." data-de="Nenne uns bei der Anmeldung <strong>die Uhrzeit, die dir passt</strong>.">أخبرنا <strong>بالوقت المناسب لك</strong> عند التسجيل.</p></div>
     </div>
   </div>
 </section>
@@ -818,41 +848,41 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
     <div class="story-media reveal">
       <div class="photo-frame">
         <img src="khalid.jpg" alt="خالد – مسؤول الطلبة والمرافقة في Sprachweg"
-             data-fr-alt="Khalid – responsable des élèves et de l'accompagnement chez Sprachweg"
+             data-fr-alt="Khalid – responsable des élèves et de l'accompagnement chez Sprachweg" data-de-alt="Khalid – zuständig für die Betreuung der Teilnehmenden bei Sprachweg"
              width="800" height="1000" loading="lazy" decoding="async"
              onerror="this.parentNode.classList.add('is-broken')">
         <span class="photo-fallback" aria-hidden="true">خ</span>
       </div>
       <span class="flag-bar" aria-hidden="true"></span>
       <div class="story-person">
-        <strong data-fr="Khalid">خالد</strong>
-        <span data-fr="Responsable des élèves et de l'accompagnement">مسؤول الطلبة والمرافقة</span>
+        <strong data-fr="Khalid" data-de="Khalid">خالد</strong>
+        <span data-fr="Responsable des élèves et de l'accompagnement" data-de="Zuständig für die Betreuung der Teilnehmenden">مسؤول الطلبة والمرافقة</span>
       </div>
     </div>
 
     <div class="story-text reveal">
-      <h2 data-fr="Mon histoire avec l'Allemagne">قصتي مع ألمانيا</h2>
+      <h2 data-fr="Mon histoire avec l'Allemagne" data-de="Meine Geschichte mit Deutschland">قصتي مع ألمانيا</h2>
 
-      <p data-fr="J'ai toujours rêvé de l'Europe. Après mon bac, j'ai tenté la France… et j'ai reçu 14 refus d'universités françaises.">كنت دائمًا أحلم بأوروبا. بعد البكالوريا جرّبت فرنسا وقمت بكل الإجراءات… وحصلت على 14 رفضًا من الجامعات الفرنسية.</p>
+      <p data-fr="J'ai toujours rêvé de l'Europe. Après mon bac, j'ai tenté la France… et j'ai reçu 14 refus d'universités françaises." data-de="Ich habe immer von Europa geträumt. Nach dem Abitur habe ich es in Frankreich versucht … und 14 Absagen von französischen Universitäten bekommen.">كنت دائمًا أحلم بأوروبا. بعد البكالوريا جرّبت فرنسا وقمت بكل الإجراءات… وحصلت على 14 رفضًا من الجامعات الفرنسية.</p>
 
-      <p data-fr="Je n'ai pas abandonné : un diplôme en informatique au Maroc, puis j'ai découvert ma vraie passion, le sport, en devenant entraîneur adjoint bénévole de football pour enfants.">لم أستسلم. درست المعلوميات وحصلت على دبلوم في المغرب، ثم اكتشفت شغفي الحقيقي: الرياضة. اشتغلت متطوعًا كمساعد مدرب كرة قدم للأطفال.</p>
+      <p data-fr="Je n'ai pas abandonné : un diplôme en informatique au Maroc, puis j'ai découvert ma vraie passion, le sport, en devenant entraîneur adjoint bénévole de football pour enfants." data-de="Ich habe nicht aufgegeben: Ich habe in Marokko einen Abschluss in Informatik gemacht und dann meine wahre Leidenschaft entdeckt, den Sport – als ehrenamtlicher Co-Trainer im Kinderfußball.">لم أستسلم. درست المعلوميات وحصلت على دبلوم في المغرب، ثم اكتشفت شغفي الحقيقي: الرياضة. اشتغلت متطوعًا كمساعد مدرب كرة قدم للأطفال.</p>
 
-      <p data-fr="Avec la vague de l'Ausbildung, j'ai voulu réunir ma passion et l'Allemagne. Le chemin n'a pas été direct : je suis arrivé avec une autre formation, puis je suis revenu à mon rêve.">حين جاءت موجة الـ<span dir="ltr">Ausbildung</span> قلت: لماذا لا أجمع بين شغفي وألمانيا؟ البداية كانت صعبة والطريق لم يكن مباشرًا: دخلت ألمانيا بتكوين آخر، ثم رجعت إلى حلمي.</p>
+      <p data-fr="Avec la vague de l'Ausbildung, j'ai voulu réunir ma passion et l'Allemagne. Le chemin n'a pas été direct : je suis arrivé avec une autre formation, puis je suis revenu à mon rêve." data-de="Mit der Ausbildungswelle wollte ich meine Leidenschaft und Deutschland verbinden. Der Weg war nicht direkt: Ich kam mit einer anderen Ausbildung und bin dann zu meinem Traum zurückgekehrt.">حين جاءت موجة الـ<span dir="ltr">Ausbildung</span> قلت: لماذا لا أجمع بين شغفي وألمانيا؟ البداية كانت صعبة والطريق لم يكن مباشرًا: دخلت ألمانيا بتكوين آخر، ثم رجعت إلى حلمي.</p>
 
-      <p data-fr="Aujourd'hui, je suis en 3e année d'Ausbildung de Sportfachmann, titulaire de la licence d'entraîneur de football C et de la licence Kinderturnen, et je gère des projets sportifs dans une association qui aide les enfants issus de l'immigration à s'intégrer en Allemagne.">اليوم أنا في السنة الثالثة من <span dir="ltr">Ausbildung</span> كـ<span dir="ltr">Sportfachmann</span>، حصلت على رخصة مدرب كرة القدم (<span dir="ltr">C-Lizenz</span>) ورخصة <span dir="ltr">Kinderturnen</span>، وأشتغل مسؤولًا عن مشاريع رياضية في جمعية تساعد الأطفال من أصول مهاجرة على الاندماج في ألمانيا.</p>
+      <p data-fr="Aujourd'hui, je suis en 3e année d'Ausbildung de Sportfachmann, titulaire de la licence d'entraîneur de football C et de la licence Kinderturnen, et je gère des projets sportifs dans une association qui aide les enfants issus de l'immigration à s'intégrer en Allemagne." data-de="Heute bin ich im 3. Ausbildungsjahr zum Sportfachmann, habe die Fußball-Trainerlizenz C und die Lizenz für Kinderturnen und leite Sportprojekte in einem Verein, der Kindern mit Migrationsgeschichte hilft, in Deutschland anzukommen.">اليوم أنا في السنة الثالثة من <span dir="ltr">Ausbildung</span> كـ<span dir="ltr">Sportfachmann</span>، حصلت على رخصة مدرب كرة القدم (<span dir="ltr">C-Lizenz</span>) ورخصة <span dir="ltr">Kinderturnen</span>، وأشتغل مسؤولًا عن مشاريع رياضية في جمعية تساعد الأطفال من أصول مهاجرة على الاندماج في ألمانيا.</p>
 
       <blockquote class="story-quote">
-        <p data-fr="Un refus n'est pas une fin, et la langue est la première porte. C'est pour ça que j'accompagne les élèves de Sprachweg.">الرفض ليس النهاية، واللغة هي أول باب. لهذا أرافق طلبة <span dir="ltr">Sprachweg</span>: باش نسهّل عليك الطريق اللي مشيت فيه.</p>
-        <footer data-fr="— Khalid, responsable des élèves et de l'accompagnement">— خالد، مسؤول الطلبة والمرافقة</footer>
+        <p data-fr="Un refus n'est pas une fin, et la langue est la première porte. C'est pour ça que j'accompagne les élèves de Sprachweg." data-de="Eine Absage ist kein Ende, und die Sprache ist die erste Tür. Deshalb begleite ich die Teilnehmenden von Sprachweg.">الرفض ليس النهاية، واللغة هي أول باب. لهذا أرافق طلبة <span dir="ltr">Sprachweg</span>: باش نسهّل عليك الطريق اللي مشيت فيه.</p>
+        <footer data-fr="— Khalid, responsable des élèves et de l'accompagnement" data-de="— Khalid, zuständig für die Betreuung der Teilnehmenden">— خالد، مسؤول الطلبة والمرافقة</footer>
       </blockquote>
 
       <div class="chips">
-        <span class="chip" data-fr="Ausbildung Sportfachmann – 3e année"><span dir="ltr">Ausbildung Sportfachmann</span> – السنة الثالثة</span>
+        <span class="chip" data-fr="Ausbildung Sportfachmann – 3e année" data-de="Ausbildung Sportfachmann – 3. Jahr"><span dir="ltr">Ausbildung Sportfachmann</span> – السنة الثالثة</span>
         <span class="chip"><span dir="ltr">C-Lizenz Fußballtrainer</span></span>
         <span class="chip"><span dir="ltr">C-Lizenz Kinderturnen</span></span>
       </div>
 
-      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Réserve ton cours d'essai gratuit">احجز حصتك التجريبية المجانية</a>
+      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Réserve ton cours d'essai gratuit" data-de="Buche deine kostenlose Probestunde">احجز حصتك التجريبية المجانية</a>
     </div>
   </div>
 </section>
@@ -864,13 +894,13 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="section section--beige" id="offers">
   <div class="container">
     <div class="section-head">
-      <h2 data-fr="Nos offres">عروضنا</h2>
+      <h2 data-fr="Nos offres" data-de="Unsere Angebote">عروضنا</h2>
     </div>
 
     <!-- هدية الفوج الأول — تختفي تلقائيًا بعد GIFT_LAST_DAY (انظر أعلى <script>) -->
     <div class="gift" id="giftBanner">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3.5 6.5 8 12 8zM12 8s1.5-5 4-4.5S17.5 8 12 8z"/></svg>
-      <p data-fr="<strong>Cadeau pour la 1<sup>re</sup> promotion :</strong> le prix inclut la préparation du dossier de candidature (<span class='latin'>Bewerbung</span>) et la préparation à l'entretien (<span class='latin'>Gespräch</span>) — pour toute inscription avant le 15 janvier 2027.">
+      <p data-fr="<strong>Cadeau pour la 1<sup>re</sup> promotion :</strong> le prix inclut la préparation du dossier de candidature (<span class='latin'>Bewerbung</span>) et la préparation à l'entretien (<span class='latin'>Gespräch</span>) — pour toute inscription avant le 15 janvier 2027." data-de="<strong>Geschenk für den 1. Jahrgang:</strong> Im Preis enthalten sind die Vorbereitung deiner Bewerbung und die Vorbereitung auf das Vorstellungsgespräch – bei Anmeldung bis zum 15. Januar 2027.">
         <strong>هدية الفوج الأول:</strong> السعر يشمل تحضير ملف <span class="latin">Bewerbung</span> + التحضير لمقابلة <span class="latin">Gespräch</span> — للتسجيل قبل 15 يناير 2027.
       </p>
     </div>
@@ -878,43 +908,43 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
     <div class="offers">
       <!-- العرض 1: شهري -->
       <article class="offer">
-        <h3 data-fr="Mensuel">شهريًا</h3>
+        <h3 data-fr="Mensuel" data-de="Monatlich">شهريًا</h3>
         <div class="offer-price">
           <span class="offer-value">700</span>
-          <span class="offer-unit" data-fr="MAD / mois">درهم / الشهر</span>
+          <span class="offer-unit" data-fr="MAD / mois" data-de="MAD / Monat">درهم / الشهر</span>
         </div>
-        <p class="offer-sub" data-fr="Payez mois par mois">ادفع شهرًا بشهر</p>
+        <p class="offer-sub" data-fr="Payez mois par mois" data-de="Monat für Monat bezahlen">ادفع شهرًا بشهر</p>
         <div class="offer-spacer"></div>
-        <a href="#register" class="btn btn--primary btn--block" data-offer="monthly" data-fr="Choisir cette offre">اختر هذا العرض</a>
+        <a href="#register" class="btn btn--primary btn--block" data-offer="monthly" data-fr="Choisir cette offre" data-de="Dieses Angebot wählen">اختر هذا العرض</a>
       </article>
 
       <!-- العرض 2: مستوى كامل -->
       <article class="offer">
-        <h3 data-fr="Niveau complet">مستوى كامل</h3>
+        <h3 data-fr="Niveau complet" data-de="Komplettes Niveau">مستوى كامل</h3>
         <div class="offer-price">
           <span class="offer-value">1200</span>
-          <span class="offer-unit" data-fr="MAD">درهم</span>
-          <del class="offer-old"><span class="sr-only" data-fr="Ancien prix :">السعر السابق:</span> 1400</del>
+          <span class="offer-unit" data-fr="MAD" data-de="MAD">درهم</span>
+          <del class="offer-old"><span class="sr-only" data-fr="Ancien prix :" data-de="Alter Preis:">السعر السابق:</span> 1400</del>
         </div>
-        <p class="offer-sub" data-fr="2 mois · 1 niveau">شهران · مستوى واحد</p>
-        <span class="offer-badge" data-fr="-14 % · 200 MAD d'économie">خصم 14% · وفّر 200 درهم</span>
+        <p class="offer-sub" data-fr="2 mois · 1 niveau" data-de="2 Monate · 1 Niveau">شهران · مستوى واحد</p>
+        <span class="offer-badge" data-fr="-14 % · 200 MAD d'économie" data-de="-14 % · 200 MAD gespart">خصم 14% · وفّر 200 درهم</span>
         <div class="offer-spacer"></div>
-        <a href="#register" class="btn btn--primary btn--block" data-offer="level" data-fr="Choisir cette offre">اختر هذا العرض</a>
+        <a href="#register" class="btn btn--primary btn--block" data-offer="level" data-fr="Choisir cette offre" data-de="Dieses Angebot wählen">اختر هذا العرض</a>
       </article>
 
       <!-- العرض 3: البرنامج كاملًا (مميّز) -->
       <article class="offer offer--featured">
-        <span class="offer-top" data-fr="Le plus avantageux">الأكثر توفيرًا</span>
-        <h3 data-fr="Programme complet <span class='ltr latin'>A1 → A2 → B1</span>">البرنامج كاملًا <span class="ltr latin">A1 → A2 → B1</span></h3>
+        <span class="offer-top" data-fr="Le plus avantageux" data-de="Am günstigsten">الأكثر توفيرًا</span>
+        <h3 data-fr="Programme complet <span class='ltr latin'>A1 → A2 → B1</span>" data-de="Komplettes Programm <span class='ltr latin'>A1 → A2 → B1</span>">البرنامج كاملًا <span class="ltr latin">A1 → A2 → B1</span></h3>
         <div class="offer-price">
           <span class="offer-value">3400</span>
-          <span class="offer-unit" data-fr="MAD">درهم</span>
-          <del class="offer-old"><span class="sr-only" data-fr="Ancien prix :">السعر السابق:</span> 4200</del>
+          <span class="offer-unit" data-fr="MAD" data-de="MAD">درهم</span>
+          <del class="offer-old"><span class="sr-only" data-fr="Ancien prix :" data-de="Alter Preis:">السعر السابق:</span> 4200</del>
         </div>
-        <p class="offer-sub" data-fr="3 niveaux · de A1 à B1">3 مستويات · من <span class="latin">A1</span> إلى <span class="latin">B1</span></p>
-        <span class="offer-badge" data-fr="-19 % · 800 MAD d'économie">خصم 19% · وفّر 800 درهم</span>
+        <p class="offer-sub" data-fr="3 niveaux · de A1 à B1" data-de="3 Niveaus · von A1 bis B1">3 مستويات · من <span class="latin">A1</span> إلى <span class="latin">B1</span></p>
+        <span class="offer-badge" data-fr="-19 % · 800 MAD d'économie" data-de="-19 % · 800 MAD gespart">خصم 19% · وفّر 800 درهم</span>
         <div class="offer-spacer"></div>
-        <a href="#register" class="btn btn--light btn--block" data-offer="full" data-fr="Choisir cette offre">اختر هذا العرض</a>
+        <a href="#register" class="btn btn--light btn--block" data-offer="full" data-fr="Choisir cette offre" data-de="Dieses Angebot wählen">اختر هذا العرض</a>
       </article>
     </div>
   </div>
@@ -926,21 +956,21 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="section section--beige" id="how">
   <div class="container">
     <div class="section-head">
-      <h2 data-fr="Comment ça marche ?">كيف تعمل الدروس؟</h2>
+      <h2 data-fr="Comment ça marche ?" data-de="So funktioniert's">كيف تعمل الدروس؟</h2>
     </div>
     <ol class="steps">
       <li class="step"><span class="step-num">1</span><div>
-        <h3 data-fr="Cours d'essai gratuit">الحصة التجريبية المجانية</h3>
-        <p data-fr="Réservez via le formulaire ci-dessous.">احجزها عبر الاستمارة أسفله.</p></div></li>
+        <h3 data-fr="Cours d'essai gratuit" data-de="Kostenlose Probestunde">الحصة التجريبية المجانية</h3>
+        <p data-fr="Réservez via le formulaire ci-dessous." data-de="Buche über das Formular unten.">احجزها عبر الاستمارة أسفله.</p></div></li>
       <li class="step"><span class="step-num">2</span><div>
-        <h3 data-fr="Test de niveau">اختبار المستوى</h3>
-        <p data-fr="Pour vous placer dans le bon groupe.">لنضعك في الفوج المناسب.</p></div></li>
+        <h3 data-fr="Test de niveau" data-de="Einstufungstest">اختبار المستوى</h3>
+        <p data-fr="Pour vous placer dans le bon groupe." data-de="Damit du in die richtige Gruppe kommst.">لنضعك في الفوج المناسب.</p></div></li>
       <li class="step"><span class="step-num">3</span><div>
-        <h3 data-fr="Inscription et paiement">التسجيل والدفع</h3>
-        <p data-fr="Par lien de paiement sécurisé, par carte bancaire.">عبر رابط دفع آمن بالبطاقة البنكية.</p></div></li>
+        <h3 data-fr="Inscription et paiement" data-de="Anmeldung und Zahlung">التسجيل والدفع</h3>
+        <p data-fr="Par lien de paiement sécurisé, par carte bancaire." data-de="Über einen sicheren Zahlungslink, per Bankkarte.">عبر رابط دفع آمن بالبطاقة البنكية.</p></div></li>
       <li class="step"><span class="step-num">4</span><div>
-        <h3 data-fr="Commencez avec votre groupe">ابدأ مع فوجك</h3>
-        <p data-fr="Cours en direct, et examen blanc à la fin de chaque niveau.">حصص مباشرة، وامتحان تجريبي في نهاية كل مستوى.</p></div></li>
+        <h3 data-fr="Commencez avec votre groupe" data-de="Starte mit deiner Gruppe">ابدأ مع فوجك</h3>
+        <p data-fr="Cours en direct, et examen blanc à la fin de chaque niveau." data-de="Live-Unterricht und Probeprüfung am Ende jedes Niveaus.">حصص مباشرة، وامتحان تجريبي في نهاية كل مستوى.</p></div></li>
     </ol>
   </div>
 </section>
@@ -951,8 +981,8 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="section" id="register">
   <div class="container">
     <div class="section-head">
-      <h2 data-fr="Inscription / cours d'essai">التسجيل والحصة التجريبية</h2>
-      <p data-fr="Remplissez le formulaire, nous vous contactons sur WhatsApp.">املأ الاستمارة، وسنتواصل معك عبر واتساب.</p>
+      <h2 data-fr="Inscription / cours d'essai" data-de="Anmeldung / Probestunde">التسجيل والحصة التجريبية</h2>
+      <p data-fr="Remplissez le formulaire, nous vous contactons sur WhatsApp." data-de="Füll das Formular aus – wir melden uns per WhatsApp bei dir.">املأ الاستمارة، وسنتواصل معك عبر واتساب.</p>
     </div>
 
     <div class="form-card">
@@ -964,89 +994,89 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 
         <div class="form-grid">
           <div class="field field--full">
-            <label for="f-name" data-fr="Nom complet">الاسم الكامل</label>
+            <label for="f-name" data-fr="Nom complet" data-de="Vollständiger Name">الاسم الكامل</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
             <span class="field-error" id="e-name" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="f-wa" data-fr="Numéro WhatsApp">رقم الواتساب</label>
+            <label for="f-wa" data-fr="Numéro WhatsApp" data-de="WhatsApp-Nummer">رقم الواتساب</label>
             <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required
                    placeholder="+212 6XX XX XX XX" aria-describedby="e-wa">
             <span class="field-error" id="e-wa" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="f-email"><span data-fr="E-mail">البريد الإلكتروني</span> <span class="opt" data-fr="(facultatif)">(اختياري)</span></label>
+            <label for="f-email"><span data-fr="E-mail" data-de="E-Mail">البريد الإلكتروني</span> <span class="opt" data-fr="(facultatif)" data-de="(optional)">(اختياري)</span></label>
             <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email"
                    placeholder="nom@exemple.com" aria-describedby="e-email">
             <span class="field-error" id="e-email" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="f-city" data-fr="Ville">المدينة</label>
+            <label for="f-city" data-fr="Ville" data-de="Stadt">المدينة</label>
             <input id="f-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="e-city">
             <span class="field-error" id="e-city" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="f-level" data-fr="Votre niveau actuel">مستواك الحالي</label>
+            <label for="f-level" data-fr="Votre niveau actuel" data-de="Dein aktuelles Niveau">مستواك الحالي</label>
             <select id="f-level" name="level" required aria-describedby="e-level">
-              <option value="" selected disabled data-fr="Choisissez…">اختر…</option>
-              <option value="beginner" data-fr="Grand débutant">مبتدئ تمامًا</option>
+              <option value="" selected disabled data-fr="Choisissez…" data-de="Bitte wählen …">اختر…</option>
+              <option value="beginner" data-fr="Grand débutant" data-de="Ohne Vorkenntnisse">مبتدئ تمامًا</option>
               <option value="A1">A1</option>
               <option value="A2">A2</option>
-              <option value="unknown" data-fr="Je ne sais pas">لا أعرف</option>
+              <option value="unknown" data-fr="Je ne sais pas" data-de="Weiß ich nicht">لا أعرف</option>
             </select>
             <span class="field-error" id="e-level" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="f-offer" data-fr="Offre choisie">العرض المختار</label>
+            <label for="f-offer" data-fr="Offre choisie" data-de="Gewähltes Angebot">العرض المختار</label>
             <select id="f-offer" name="offer" required aria-describedby="e-offer">
-              <option value="" selected disabled data-fr="Choisissez…">اختر…</option>
-              <option value="monthly" data-fr="Mensuel – 700 MAD">شهري – 700 درهم</option>
-              <option value="level" data-fr="Niveau complet – 1200 MAD">مستوى كامل – 1200 درهم</option>
-              <option value="full" data-fr="Programme complet – 3400 MAD">البرنامج كاملًا – 3400 درهم</option>
-              <option value="trial" data-fr="Seulement le cours d'essai">أريد الحصة التجريبية فقط</option>
+              <option value="" selected disabled data-fr="Choisissez…" data-de="Bitte wählen …">اختر…</option>
+              <option value="monthly" data-fr="Mensuel – 700 MAD" data-de="Monatlich – 700 MAD">شهري – 700 درهم</option>
+              <option value="level" data-fr="Niveau complet – 1200 MAD" data-de="Komplettes Niveau – 1200 MAD">مستوى كامل – 1200 درهم</option>
+              <option value="full" data-fr="Programme complet – 3400 MAD" data-de="Komplettes Programm – 3400 MAD">البرنامج كاملًا – 3400 درهم</option>
+              <option value="trial" data-fr="Seulement le cours d'essai" data-de="Nur die Probestunde">أريد الحصة التجريبية فقط</option>
             </select>
             <span class="field-error" id="e-offer" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="f-time" data-fr="Horaire préféré">الوقت المناسب لك</label>
+            <label for="f-time" data-fr="Horaire préféré" data-de="Bevorzugte Uhrzeit">الوقت المناسب لك</label>
             <select id="f-time" name="time" required aria-describedby="e-time">
-              <option value="" selected disabled data-fr="Choisissez…">اختر…</option>
-              <option value="morning" data-fr="Le matin">صباحًا</option>
-              <option value="afternoon" data-fr="L'après-midi">بعد الظهر</option>
-              <option value="evening" data-fr="Le soir">مساءً</option>
+              <option value="" selected disabled data-fr="Choisissez…" data-de="Bitte wählen …">اختر…</option>
+              <option value="morning" data-fr="Le matin" data-de="Vormittags">صباحًا</option>
+              <option value="afternoon" data-fr="L'après-midi" data-de="Nachmittags">بعد الظهر</option>
+              <option value="evening" data-fr="Le soir" data-de="Abends">مساءً</option>
             </select>
             <span class="field-error" id="e-time" aria-live="polite"></span>
           </div>
 
           <div class="field field--full">
-            <label for="f-msg"><span data-fr="Message">رسالة</span> <span class="opt" data-fr="(facultatif)">(اختياري)</span></label>
+            <label for="f-msg"><span data-fr="Message" data-de="Nachricht">رسالة</span> <span class="opt" data-fr="(facultatif)" data-de="(optional)">(اختياري)</span></label>
             <textarea id="f-msg" name="message" rows="4"></textarea>
           </div>
 
           <div class="field field--full">
             <label class="consent" for="f-consent">
               <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
-              <span data-fr="J'accepte que Sprachweg me contacte au sujet de mon inscription.">أوافق على أن تتواصل معي <span class="latin">Sprachweg</span> بخصوص التسجيل</span>
+              <span data-fr="J'accepte que Sprachweg me contacte au sujet de mon inscription." data-de="Ich bin einverstanden, dass Sprachweg mich wegen meiner Anmeldung kontaktiert.">أوافق على أن تتواصل معي <span class="latin">Sprachweg</span> بخصوص التسجيل</span>
             </label>
             <span class="field-error" id="e-consent" aria-live="polite"></span>
           </div>
         </div>
 
         <button type="submit" class="btn btn--primary btn--block" id="submitBtn">
-          <span id="submitLabel" data-fr="Envoyer">إرسال</span>
+          <span id="submitLabel" data-fr="Envoyer" data-de="Senden">إرسال</span>
         </button>
-        <p class="form-note" data-fr="Le cours d'essai est gratuit et sans engagement.">الحصة التجريبية مجانية وبدون أي التزام.</p>
+        <p class="form-note" data-fr="Le cours d'essai est gratuit et sans engagement." data-de="Die Probestunde ist kostenlos und unverbindlich.">الحصة التجريبية مجانية وبدون أي التزام.</p>
 
         <!-- رسالة الخطأ -->
         <div class="form-msg form-msg--err" id="formError" role="alert" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
-          <p data-fr="Un problème est survenu. Réessayez ou écrivez-nous directement par e-mail :">وقع مشكل، عاود المحاولة أو راسلنا مباشرة على البريد:</p>
+          <p data-fr="Un problème est survenu. Réessayez ou écrivez-nous directement par e-mail :" data-de="Etwas ist schiefgelaufen. Versuch es noch einmal oder schreib uns direkt per E-Mail:">وقع مشكل، عاود المحاولة أو راسلنا مباشرة على البريد:</p>
           <a class="btn btn--outline" href="mailto:info@sprachweg.ma"><span class="ltr">info@sprachweg.ma</span></a>
         </div>
       </form>
@@ -1054,7 +1084,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <!-- رسالة النجاح -->
       <div class="form-msg form-msg--ok" id="formSuccess" role="status" tabindex="-1" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
-        <p data-fr="Merci ! Nous avons bien reçu votre demande et nous vous contacterons sur WhatsApp sous 24 heures.">شكرًا! توصلنا بطلبك وغادي نتواصلو معاك فالواتساب خلال 24 ساعة.</p>
+        <p data-fr="Merci ! Nous avons bien reçu votre demande et nous vous contacterons sur WhatsApp sous 24 heures." data-de="Danke! Wir haben deine Anfrage erhalten und melden uns innerhalb von 24 Stunden per WhatsApp bei dir.">شكرًا! توصلنا بطلبك وغادي نتواصلو معاك فالواتساب خلال 24 ساعة.</p>
       </div>
     </div>
   </div>
@@ -1066,32 +1096,32 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <section class="section section--beige" id="faq">
   <div class="container">
     <div class="section-head">
-      <h2 data-fr="Questions fréquentes">الأسئلة الشائعة</h2>
+      <h2 data-fr="Questions fréquentes" data-de="Häufige Fragen">الأسئلة الشائعة</h2>
     </div>
     <div class="faq">
       <details>
-        <summary><span data-fr="Comment se déroulent les cours ?">كيف تتم الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="En direct en ligne avec le professeur, en vidéo, en petits groupes.">مباشرة أونلاين مع الأستاذ، مع فيديو، في مجموعات صغيرة.</div>
+        <summary><span data-fr="Comment se déroulent les cours ?" data-de="Wie läuft der Unterricht ab?">كيف تتم الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="En direct en ligne avec le professeur, en vidéo, en petits groupes." data-de="Live online mit der Lehrkraft, per Video, in kleinen Gruppen.">مباشرة أونلاين مع الأستاذ، مع فيديو، في مجموعات صغيرة.</div>
       </details>
       <details>
-        <summary><span data-fr="Les cours sont-ils enregistrés ?">هل تسجّلون الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="Non, les cours sont uniquement en direct : la présence est donc importante.">لا، الحصص مباشرة فقط، لذلك الحضور مهم.</div>
+        <summary><span data-fr="Les cours sont-ils enregistrés ?" data-de="Werden die Stunden aufgezeichnet?">هل تسجّلون الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Non, les cours sont uniquement en direct : la présence est donc importante." data-de="Nein, der Unterricht findet nur live statt – deshalb ist die Teilnahme wichtig.">لا، الحصص مباشرة فقط، لذلك الحضور مهم.</div>
       </details>
       <details>
-        <summary><span data-fr="Comment payer ?">كيف أدفع؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="Par un lien de paiement sécurisé, par carte bancaire, en euros ou l'équivalent.">عبر رابط دفع آمن بالبطاقة البنكية، باليورو أو ما يعادله.</div>
+        <summary><span data-fr="Comment payer ?" data-de="Wie bezahle ich?">كيف أدفع؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Par un lien de paiement sécurisé, par carte bancaire, en euros ou l'équivalent." data-de="Über einen sicheren Zahlungslink, per Bankkarte, in Euro oder dem Gegenwert.">عبر رابط دفع آمن بالبطاقة البنكية، باليورو أو ما يعادله.</div>
       </details>
       <details>
-        <summary><span data-fr="Le cours d'essai est-il gratuit ?">هل الحصة التجريبية مجانية؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="Oui, sans aucun engagement.">نعم، بدون أي التزام.</div>
+        <summary><span data-fr="Le cours d'essai est-il gratuit ?" data-de="Ist die Probestunde kostenlos?">هل الحصة التجريبية مجانية؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Oui, sans aucun engagement." data-de="Ja, ganz unverbindlich.">نعم، بدون أي التزام.</div>
       </details>
       <details>
-        <summary><span data-fr="Et si je rate un cours ?">ماذا لو فاتتني حصة؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="Nous vous contactons pour trouver la meilleure solution selon votre situation.">نتواصل معك لنرى أفضل حل حسب الحالة.</div>
+        <summary><span data-fr="Et si je rate un cours ?" data-de="Und wenn ich eine Stunde verpasse?">ماذا لو فاتتني حصة؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Nous vous contactons pour trouver la meilleure solution selon votre situation." data-de="Wir melden uns bei dir und finden die beste Lösung für deine Situation.">نتواصل معك لنرى أفضل حل حسب الحالة.</div>
       </details>
       <details>
-        <summary><span data-fr="Puis-je être remboursé ?">هل يمكن استرجاع المال؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="[Politique de remboursement]">[سياسة الاسترجاع]</div>
+        <summary><span data-fr="Puis-je être remboursé ?" data-de="Kann ich mein Geld zurückbekommen?">هل يمكن استرجاع المال؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="[Politique de remboursement]" data-de="[Erstattungsbedingungen]">[سياسة الاسترجاع]</div>
       </details>
     </div>
   </div>
@@ -1110,11 +1140,11 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
           <svg aria-hidden="true"><use href="#sw-logo"/></svg>
           <span class="logo-text">Sprach<span class="weg">weg</span></span>
         </a>
-        <p class="footer-tagline" data-fr="Votre chemin vers l'Allemagne">طريقك إلى ألمانيا</p>
+        <p class="footer-tagline" data-fr="Votre chemin vers l'Allemagne" data-de="Dein Weg nach Deutschland">طريقك إلى ألمانيا</p>
       </div>
 
       <div>
-        <h4 data-fr="Contact">تواصل معنا</h4>
+        <h4 data-fr="Contact" data-de="Kontakt">تواصل معنا</h4>
         <ul class="footer-list">
           <li><a href="mailto:info@sprachweg.ma">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.8-8 5-8-5V17h16z"/></svg>
@@ -1131,15 +1161,15 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       </div>
 
       <div>
-        <h4 data-fr="Informations">معلومات</h4>
+        <h4 data-fr="Informations" data-de="Informationen">معلومات</h4>
         <ul class="footer-list">
           <li><button type="button" data-open="m-legal">Mentions légales / Impressum</button></li>
-          <li><button type="button" data-open="m-privacy" data-fr="Politique de confidentialité">سياسة الخصوصية</button></li>
-          <li><button type="button" data-open="m-terms" data-fr="Conditions d'inscription et de remboursement">شروط التسجيل والاسترجاع</button></li>
+          <li><button type="button" data-open="m-privacy" data-fr="Politique de confidentialité" data-de="Datenschutzerklärung">سياسة الخصوصية</button></li>
+          <li><button type="button" data-open="m-terms" data-fr="Conditions d'inscription et de remboursement" data-de="Anmelde- und Erstattungsbedingungen">شروط التسجيل والاسترجاع</button></li>
         </ul>
       </div>
     </div>
-    <p class="copyright">© <span id="year">2026</span> Sprachweg · <span data-fr="Ce site n'utilise ni cookies ni outils de suivi.">هذا الموقع لا يستعمل ملفات تعريف الارتباط (cookies) ولا أدوات تتبّع.</span></p>
+    <p class="copyright">© <span id="year">2026</span> Sprachweg · <span data-fr="Ce site n'utilise ni cookies ni outils de suivi." data-de="Diese Website verwendet weder Cookies noch Tracking-Tools.">هذا الموقع لا يستعمل ملفات تعريف الارتباط (cookies) ولا أدوات تتبّع.</span></p>
   </div>
 </footer>
 
@@ -1149,7 +1179,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
 <dialog class="modal" id="m-legal" aria-labelledby="m-legal-t">
   <div class="modal-head">
     <h2 id="m-legal-t">Mentions légales / Impressum</h2>
-    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer" data-de-aria="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button>
   </div>
   <div class="modal-body">
     <div class="only-ar">
@@ -1176,13 +1206,25 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Hébergeur</h3>
       <p>[Nom et adresse de l'hébergeur]</p>
     </div>
+    <div class="only-de">
+      <h3>Angaben zum Anbieter</h3>
+      <p>[Vollständiger Name oder Firmenname]<br>[Rechtsform]<br>[Vollständige Adresse]</p>
+      <h3>Registrierung</h3>
+      <p>[RC] · [ICE] · [IF]</p>
+      <h3>Kontakt</h3>
+      <p>E-Mail: info@sprachweg.ma<br>Telefon: [Nummer]</p>
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>[Name]</p>
+      <h3>Hosting</h3>
+      <p>[Name und Adresse des Hosting-Anbieters]</p>
+    </div>
   </div>
 </dialog>
 
 <dialog class="modal" id="m-privacy" aria-labelledby="m-privacy-t">
   <div class="modal-head">
-    <h2 id="m-privacy-t" data-fr="Politique de confidentialité">سياسة الخصوصية</h2>
-    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="m-privacy-t" data-fr="Politique de confidentialité" data-de="Datenschutzerklärung">سياسة الخصوصية</h2>
+    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer" data-de-aria="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button>
   </div>
   <div class="modal-body">
     <div class="only-ar">
@@ -1213,13 +1255,27 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Vos droits</h3>
       <p>[Droits d'accès, de rectification et de suppression, et comment les exercer — p. ex. selon la loi 09-08] — écrivez-nous à info@sprachweg.ma.</p>
     </div>
+    <div class="only-de">
+      <h3>Welche Daten wir erheben</h3>
+      <p>Über das Formular: Name, WhatsApp-Nummer, E-Mail (optional), Stadt, Niveau, gewähltes Angebot, bevorzugte Uhrzeit und Nachricht.</p>
+      <h3>Zweck</h3>
+      <p>Ausschließlich, um dich wegen deiner Anmeldung und der Probestunde zu kontaktieren.</p>
+      <h3>Übermittlung</h3>
+      <p>Die Formulardaten werden uns über den Dienst Web3Forms per E-Mail zugesandt. [Bei Bedarf ergänzen]</p>
+      <h3>Cookies und Tracking</h3>
+      <p>Diese Website verwendet weder Cookies noch Tracking-Tools.</p>
+      <h3>Speicherdauer</h3>
+      <p>[Speicherdauer]</p>
+      <h3>Deine Rechte</h3>
+      <p>[Rechte auf Auskunft, Berichtigung und Löschung und wie man sie ausübt – z. B. nach Gesetz 09-08] – schreib uns an info@sprachweg.ma.</p>
+    </div>
   </div>
 </dialog>
 
 <dialog class="modal" id="m-terms" aria-labelledby="m-terms-t">
   <div class="modal-head">
-    <h2 id="m-terms-t" data-fr="Conditions d'inscription et de remboursement">شروط التسجيل والاسترجاع</h2>
-    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="m-terms-t" data-fr="Conditions d'inscription et de remboursement" data-de="Anmelde- und Erstattungsbedingungen">شروط التسجيل والاسترجاع</h2>
+    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer" data-de-aria="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button>
   </div>
   <div class="modal-body">
     <div class="only-ar">
@@ -1245,6 +1301,18 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <p>[Politique de remboursement]</p>
       <h3>Annulation</h3>
       <p>[Conditions d'annulation]</p>
+    </div>
+    <div class="only-de">
+      <h3>Anmeldung</h3>
+      <p>[Bedingungen für die Anmeldung und die Bestätigung des Platzes]</p>
+      <h3>Zahlung</h3>
+      <p>Über einen sicheren Zahlungslink, per Bankkarte, in Euro oder dem Gegenwert. [Zahlungstermine]</p>
+      <h3>Anwesenheit und Fehlzeiten</h3>
+      <p>Der Unterricht findet live statt und wird nicht aufgezeichnet. [Bei Fehlzeiten]</p>
+      <h3>Erstattung</h3>
+      <p>[Erstattungsbedingungen]</p>
+      <h3>Kündigung</h3>
+      <p>[Kündigungsbedingungen]</p>
     </div>
   </div>
 </dialog>
@@ -1308,6 +1376,25 @@ const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية ا�
         time: "Veuillez choisir un horaire.",
         consent: "Votre accord est nécessaire pour envoyer la demande."
       }
+    },
+    de: {
+      title: "Sprachweg – Deutsch lernen mit deutschen Lehrkräften",
+      desc: "Deutsch online lernen, live mit deutschen Lehrkräften in kleinen Gruppen, von A1 bis B1, mit Vorbereitung auf Goethe und telc. Buche deine kostenlose Probestunde.",
+      waText: "Hallo, ich möchte mehr über Sprachweg erfahren",
+      sending: "Wird gesendet …",
+      send: "Senden",
+      nav: "Hauptmenü",
+      err: {
+        name: "Bitte gib deinen vollständigen Namen ein.",
+        wa: "Bitte gib eine gültige marokkanische WhatsApp-Nummer ein, z. B. +212 6XX XX XX XX",
+        waEmpty: "Wir brauchen deine WhatsApp-Nummer, um dich zu kontaktieren.",
+        email: "Die E-Mail-Adresse ist ungültig – bitte prüfen oder leer lassen.",
+        city: "Bitte gib deine Stadt ein.",
+        level: "Bitte wähle dein aktuelles Niveau.",
+        offer: "Bitte wähle ein Angebot.",
+        time: "Bitte wähle eine Uhrzeit.",
+        consent: "Für die Anfrage brauchen wir dein Einverständnis."
+      }
     }
   };
   function t(key) { return I18N[lang][key]; }
@@ -1330,27 +1417,26 @@ const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية ا�
   arias.forEach(function (el) { el.dataset.arAria = el.getAttribute("aria-label") || ""; });
   var alts = document.querySelectorAll("[data-fr-alt]");
   alts.forEach(function (el) { el.dataset.arAlt = el.getAttribute("alt") || ""; });
-  var langBtn = document.getElementById("langBtn");
+  var langBtns = document.querySelectorAll("#langSwitch [data-lang]");
   var metaDesc = document.querySelector('meta[name="description"]');
 
   function setLang(next) {
     lang = next;
-    var fr = lang === "fr";
-    html.lang = fr ? "fr" : "ar";
-    html.dir = fr ? "ltr" : "rtl";
-    items.forEach(function (el) { el.innerHTML = fr ? el.dataset.fr : el.dataset.ar; });
-    arias.forEach(function (el) { el.setAttribute("aria-label", fr ? el.dataset.frAria : el.dataset.arAria); });
-    alts.forEach(function (el) { el.setAttribute("alt", fr ? el.dataset.frAlt : el.dataset.arAlt); });
-    langBtn.textContent = fr ? "عربي" : "FR";
-    langBtn.setAttribute("lang", fr ? "ar" : "fr");
-    langBtn.setAttribute("aria-label", fr ? "التبديل إلى العربية" : "Passer en français");
+    html.lang = lang;
+    html.dir = lang === "ar" ? "rtl" : "ltr";
+    items.forEach(function (el) { el.innerHTML = el.dataset[lang] || el.dataset.ar; });
+    arias.forEach(function (el) { el.setAttribute("aria-label", el.dataset[lang + "Aria"] || el.dataset.arAria); });
+    alts.forEach(function (el) { el.setAttribute("alt", el.dataset[lang + "Alt"] || el.dataset.arAlt); });
+    langBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
     document.getElementById("nav").setAttribute("aria-label", t("nav"));
     document.title = t("title");
     metaDesc.setAttribute("content", t("desc"));
     updateWa();
     refreshErrors();
   }
-  langBtn.addEventListener("click", function () { setLang(lang === "fr" ? "ar" : "fr"); });
+  langBtns.forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.lang !== lang) setLang(b.dataset.lang); });
+  });
 
   /* ---------- قائمة الهاتف ---------- */
   var nav = document.getElementById("nav");
@@ -1496,7 +1582,7 @@ const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية ا�
       "الوقت المناسب": arLabel(f.time),
       "الرسالة": f.msg.value.trim() || "—",
       "الموافقة على التواصل": "نعم",
-      "لغة الموقع": lang === "fr" ? "Français" : "العربية"
+      "لغة الموقع": { ar: "العربية", fr: "Français", de: "Deutsch" }[lang]
     };
     var em = f.email.value.trim();
     if (em) payload.email = em;   // Web3Forms يستعمله كعنوان للرد
@@ -1547,8 +1633,9 @@ const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية ا�
   /* ---------- البداية ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
   updateWa();
-  // رابط مباشر بالفرنسية: sprachweg.ma/?lang=fr
-  if (/[?&]lang=fr\b/.test(location.search)) setLang("fr");
+  // رابط مباشر بلغة أخرى: sprachweg.ma/?lang=fr أو sprachweg.ma/?lang=de
+  var urlLang = (location.search.match(/[?&]lang=(fr|de)\b/) || [])[1];
+  if (urlLang) setLang(urlLang);
 })();
 </script>
 </body>
