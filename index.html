@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  Sprachweg — sprachweg.ma
+  ما يجب على صاحب الموقع إكماله قبل النشر:
+  ---------------------------------------------------------------------
+  1) WEB3FORMS_ACCESS_KEY  → مضبوط (أعلى <script> أسفل الصفحة).
+     طلبات التسجيل تصل إلى البريد فقط (info@sprachweg.ma)، وليس إلى واتساب.
+  2) WHATSAPP_NUMBER       → مضبوط: 491784331456 (+49 178 4331456) — للتواصل والأسئلة فقط.
+  3) النصوص القانونية      → النوافذ الثلاث (Impressum، الخصوصية، شروط التسجيل)
+     قبل نهاية <body>: استبدل كل ما بين [ ].
+  4) og:image              → في <head>: صورة 1200×630 بكسل لمشاركة الرابط.
+  5) khalid.jpg            → صورة خالد لقسم "قصتي مع ألمانيا"، بجانب index.html
+     (نسبة 4:5، مثلًا 800×1000). إن غابت يظهر الحرف "خ" مكانها.
+  6) نصوص أخرى بين [ ]     → جواب "هل يمكن استرجاع المال؟".
+  7) موعد هدية الفوج الأول → الثابت GIFT_LAST_DAY في أعلى <script>.
+  =====================================================================
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprachweg – تعلّم الألمانية مع أساتذة ألمان</title>
+<meta name="description" content="تعلّم اللغة الألمانية أونلاين مع أساتذة ألمان في مجموعات صغيرة، من A1 إلى B1، مع تحضير لامتحانات Goethe وtelc. احجز حصتك التجريبية المجانية.">
+<link rel="canonical" href="https://sprachweg.ma/">
+<meta name="theme-color" content="#FFFFFF">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sprachweg">
+<meta property="og:url" content="https://sprachweg.ma/">
+<meta property="og:title" content="Sprachweg – تعلّم الألمانية مع أساتذة ألمان">
+<meta property="og:description" content="دروس ألمانية مباشرة أونلاين مع أساتذة ألمان، من A1 إلى B1. حصة تجريبية مجانية.">
+<meta property="og:image" content="https://sprachweg.ma/[og-image.jpg]"><!-- [ضع رابط صورة 1200×630] -->
+<meta property="og:locale" content="ar_MA">
+<meta property="og:locale:alternate" content="fr_MA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sprachweg – تعلّم الألمانية مع أساتذة ألمان">
+<meta name="twitter:description" content="دروس ألمانية مباشرة أونلاين مع أساتذة ألمان، من A1 إلى B1. حصة تجريبية مجانية.">
+<meta name="twitter:image" content="https://sprachweg.ma/[og-image.jpg]">
+
+<!-- أيقونة المتصفح: اللوجو نفسه -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- الخطوط -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1) المتغيرات — غيّر الألوان والخطوط من هنا فقط
+   ========================================================= */
+:root {
+  --black:      #000000;  /* النصوص الرئيسية والعناوين */
+  --red:        #DD0000;  /* "weg" + الأزرار الرئيسية */
+  --red-dark:   #B30000;  /* الأزرار عند التمرير */
+  --gold:       #FFCE00;  /* لمسات صغيرة: خطوط، أيقونات، شارات */
+  --gold-soft:  #FFF5CC;  /* خلفية ذهبية خفيفة */
+  --beige:      #F6F1E7;  /* خلفيات بعض الأقسام */
+  --white:      #FFFFFF;  /* الخلفية الأساسية */
+  --gray:       #4F4F4F;  /* نصوص ثانوية (تباين كافٍ على الأبيض والبيج) */
+  --line:       #E3DCCD;  /* حدود خفيفة */
+  --whatsapp:   #25D366;  /* زر واتساب العائم */
+
+  --font-ar:    'Cairo', system-ui, sans-serif;
+  --font-fr:    'Inter', system-ui, sans-serif;
+  --font-brand: 'Space Grotesk', 'Inter', sans-serif;
+
+  --radius:     12px;
+  --radius-sm:  8px;
+  --container:  1120px;
+  --header-h:   64px;
+}
+
+/* =========================================================
+   2) أساسيات
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+html[lang="fr"] body { font-family: var(--font-fr); line-height: 1.6; }
+svg { display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; font-weight: 800; }
+html[lang="fr"] :is(h1, h2, h3) { font-family: var(--font-brand); font-weight: 700; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+.latin { font-family: var(--font-brand); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html[lang="ar"] .only-fr, html[lang="fr"] .only-ar { display: none; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 16px; }
+.section { padding-block: 64px; }
+.section--beige { background: var(--beige); }
+
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+.section-head h2 { font-size: 1.75rem; }
+.section-head h2::after {
+  content: ""; display: block; width: 48px; height: 4px;
+  background: var(--gold); border-radius: 2px; margin: 12px auto 0;
+}
+.section-head p { color: var(--gray); margin-top: 12px; }
+
+/* الأزرار */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 24px;
+  border-radius: var(--radius-sm); border: 2px solid transparent;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; text-align: center;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn--primary { background: var(--red); color: var(--white); }
+.btn--primary:hover { background: var(--red-dark); }
+.btn--outline { background: transparent; color: var(--black); border-color: var(--black); }
+.btn--outline:hover { background: var(--black); color: var(--white); }
+.btn--sm { min-height: 44px; padding: 8px 16px; font-size: .9rem; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: .7; cursor: wait; }
+:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; box-shadow: 0 0 0 6px var(--gold); border-radius: 4px; }
+
+.dir-arrow { width: 18px; height: 18px; flex: none; }
+html[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
+
+/* =========================================================
+   3) اللوجو
+   ========================================================= */
+.logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; direction: ltr; min-height: 44px; }
+.logo svg { width: 36px; height: 36px; }
+.logo-text { font-family: var(--font-brand); font-weight: 700; font-size: 1.4rem; letter-spacing: -.02em; color: var(--black); }
+.logo-text .weg { color: var(--red); }
+
+/* =========================================================
+   4) الشريط العلوي
+   ========================================================= */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--line);
+}
+.header .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--header-h); }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.lang-btn {
+  min-height: 44px; min-width: 52px; padding: 4px 14px;
+  border: 1.5px solid var(--black); border-radius: 999px; background: var(--white); color: var(--black);
+  font-family: var(--font-brand); font-weight: 700; font-size: .9rem; cursor: pointer;
+}
+.lang-btn:hover { background: var(--beige); }
+.menu-btn {
+  width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.menu-btn svg { width: 26px; height: 26px; }
+
+.nav {
+  position: absolute; top: var(--header-h); inset-inline: 0;
+  background: var(--white); border-bottom: 1px solid var(--line);
+  display: none; flex-direction: column; padding: 8px 16px 16px;
+  box-shadow: 0 12px 24px rgba(0,0,0,.06);
+}
+.nav.is-open { display: flex; }
+.nav a { padding: 12px 4px; min-height: 44px; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
+.nav a:hover { color: var(--red); }
+.nav .btn { margin-top: 12px; border-bottom: 0; }
+.header-cta { display: none; }
+
+/* =========================================================
+   5) القسم الرئيسي
+   ========================================================= */
+.hero { padding-block: 56px 64px; position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; top: 0; inset-inline: 0; height: 4px;
+  background: linear-gradient(90deg, var(--black) 0 33.3%, var(--red) 33.3% 66.6%, var(--gold) 66.6%);
+}
+.hero-grid { display: grid; gap: 40px; align-items: center; }
+.hero-tag {
+  display: inline-block; padding: 4px 12px; margin-bottom: 16px;
+  background: var(--beige); border-inline-start: 3px solid var(--gold);
+  border-radius: 4px; font-weight: 700; font-size: .9rem;
+}
+.hero h1 { font-size: 2rem; letter-spacing: -.01em; }
+.hero h1 .accent { color: var(--red); }
+.hero-sub { color: var(--gray); font-size: 1.05rem; margin-top: 16px; max-width: 560px; }
+.hero-btns { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.hero-visual {
+  background: var(--beige); border-radius: var(--radius);
+  padding: 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.hero-visual > svg { width: 120px; height: 120px; }
+.level-track { display: flex; align-items: center; gap: 8px; direction: ltr; }
+.level-pill {
+  font-family: var(--font-brand); font-weight: 700; font-size: 1.1rem;
+  background: var(--white); border: 2px solid var(--black); border-radius: var(--radius-sm); padding: 6px 14px;
+}
+.level-pill--goal { background: var(--red); color: var(--white); border-color: var(--red); }
+.level-track .sep { width: 20px; height: 3px; background: var(--gold); border-radius: 2px; }
+
+/* =========================================================
+   6) المميزات
+   ========================================================= */
+.features { display: grid; gap: 16px; }
+.feature { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.icon {
+  width: 52px; height: 52px; border-radius: var(--radius-sm);
+  background: var(--gold-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.icon svg { width: 28px; height: 28px; stroke: var(--black); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon svg .hl { stroke: var(--red); }
+.feature h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.feature p { color: var(--gray); font-size: .95rem; }
+
+/* =========================================================
+   7) البرنامج
+   ========================================================= */
+.program { display: grid; gap: 16px; }
+.level-card {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--white);
+  border-top: 4px solid var(--black);
+}
+.level-card:nth-child(2) { border-top-color: var(--red); }
+.level-card:nth-child(3) { border-top-color: var(--gold); }
+.level-code { font-family: var(--font-brand); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.level-card h3 { font-size: 1.1rem; margin: 8px 0 4px; }
+.level-card .dur { display: inline-block; font-size: .9rem; font-weight: 700; color: var(--red); margin-bottom: 8px; }
+.level-card p { color: var(--gray); font-size: .95rem; }
+.program-info { margin-top: 24px; display: grid; gap: 12px; background: var(--beige); border-radius: var(--radius); padding: 20px 24px; }
+.program-info div { display: flex; gap: 12px; align-items: flex-start; }
+.program-info .dot { flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--gold); }
+
+/* =========================================================
+   8) العروض
+   ========================================================= */
+.gift {
+  display: flex; gap: 14px; align-items: flex-start;
+  max-width: 820px; margin: 0 auto 32px; padding: 18px 20px;
+  background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: var(--radius);
+  font-weight: 600;
+}
+.gift svg { flex: none; width: 30px; height: 30px; stroke: var(--red); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gift strong { font-weight: 800; }
+
+.offers { display: grid; gap: 20px; align-items: stretch; }
+.offer {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 24px 24px;
+}
+.offer h3 { font-size: 1.2rem; }
+.offer-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; }
+.offer-value { font-family: var(--font-brand); font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+.offer-unit { font-weight: 700; }
+.offer-old { color: var(--gray); font-family: var(--font-brand); font-size: 1.1rem; }
+.offer-sub { color: var(--gray); }
+.offer-badge {
+  align-self: flex-start; margin-top: 8px; padding: 4px 12px; border-radius: 999px;
+  background: var(--beige); color: var(--red); font-weight: 700; font-size: .85rem;
+}
+.offer .btn { margin-top: auto; }
+.offer-spacer { flex: 1; min-height: 16px; }
+
+.offer--featured { background: var(--red); border-color: var(--red); color: var(--white); padding-top: 40px; }
+.offer--featured .offer-old, .offer--featured .offer-sub { color: rgba(255,255,255,.88); }
+.offer--featured .offer-badge { background: var(--white); color: var(--red); }
+.offer-top {
+  position: absolute; top: -14px; inset-inline-start: 24px;
+  background: var(--gold); color: var(--black); font-weight: 800; font-size: .85rem;
+  padding: 4px 14px; border-radius: 999px;
+}
+.btn--light { background: var(--white); color: var(--red); }
+.btn--light:hover { background: var(--beige); }
+.offer--featured :focus-visible { outline-color: var(--white); }
+
+/* =========================================================
+   9) قصتي مع ألمانيا
+   ========================================================= */
+.story { display: grid; gap: 28px; align-items: start; }
+.story-media { display: flex; flex-direction: column; align-items: center; }
+.photo-frame {                           /* صورة دائرية صغيرة — غيّر --photo-size لتكبيرها أو تصغيرها */
+  --photo-size: 150px;
+  position: relative; width: var(--photo-size); height: var(--photo-size);
+  border-radius: 50%; overflow: hidden; background: var(--beige);
+  box-shadow: 0 0 0 5px var(--white), 0 0 0 7px var(--gold);
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.flag-bar {                              /* شريط صغير بألوان العلم الألماني تحت الصورة */
+  width: 56px; height: 5px; margin-top: 18px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--black) 0 33.3%, var(--red) 33.3% 66.6%, var(--gold) 66.6%);
+}
+.photo-fallback {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  font-family: var(--font-ar); font-weight: 800; font-size: 3.5rem; color: var(--black);
+}
+.photo-frame.is-broken img { display: none; }
+.photo-frame.is-broken .photo-fallback { display: flex; }
+.story-person { margin-top: 10px; text-align: center; }
+.story-person strong { display: block; font-size: 1.2rem; font-weight: 800; }
+.story-person span { color: var(--gray); }
+
+.story-text h2 { font-size: 1.75rem; margin-bottom: 20px; }
+.story-text h2::after { content: ""; display: block; width: 48px; height: 4px; background: var(--gold); border-radius: 2px; margin-top: 12px; }
+.story-text p { margin-bottom: 14px; }
+.story-text span[dir="ltr"] { white-space: nowrap; }
+.story-quote {
+  margin: 24px 0 20px; padding: 18px 20px; background: var(--beige);
+  border-inline-start: 4px solid var(--red); border-radius: var(--radius-sm);
+}
+.story-quote p { font-size: 1.1rem; font-weight: 700; margin: 0 0 8px; }
+.story-quote footer { color: var(--gray); font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+  border: 1.5px solid var(--black); border-radius: 999px; background: var(--white);
+  font-size: .9rem; font-weight: 600;
+}
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+
+/* =========================================================
+   طريقتنا (#method)
+   ========================================================= */
+.method-head h2 { font-size: 1.9rem; }
+.method-head .method-sub { color: var(--black); font-weight: 700; font-size: 1.1rem; }
+.method-h3 { text-align: center; font-size: 1.35rem; margin: 8px 0 24px; }
+
+.m-steps { list-style: none; padding: 0; margin: 0 0 56px; display: grid; gap: 32px; }
+.m-step {
+  position: relative; background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 24px;
+}
+.m-step:not(:last-child)::after {        /* خط منقّط يربط الخطوات (عمودي في الهاتف) */
+  content: ""; position: absolute; left: 50%; bottom: -33px; height: 32px;
+  border-inline-start: 2px dotted var(--red);
+}
+.m-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.m-num { font-family: var(--font-brand); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--red); }
+.m-icon, .m-benefit .icon {
+  width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--gold-soft);
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.m-icon svg, .m-benefit .icon svg { width: 26px; height: 26px; stroke: var(--black); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.m-icon svg .hl, .m-benefit .icon svg .hl { stroke: var(--red); }
+.m-step h4, .m-benefit h4 { font-size: 1.1rem; margin-bottom: 4px; }
+.m-step p, .m-benefit p { color: var(--gray); font-size: .95rem; }
+
+.m-benefits { display: grid; gap: 16px; margin-bottom: 40px; }
+.m-benefit { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); }
+.m-benefit .icon { margin: 0; }
+
+.m-reassure { background: var(--beige); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+.m-reassure h3 { font-size: 1.25rem; margin-bottom: 8px; }
+
+.m-banner {
+  background: var(--black); color: var(--white); border-radius: 16px;
+  padding: 24px; display: grid; gap: 6px; font-size: 1.1rem; font-weight: 700;
+}
+.m-banner mark { background: none; color: var(--gold); }
+.m-cta { text-align: center; margin-top: 32px; }
+
+/* فاصل رفيع بين قسمين متتاليين بنفس لون الخلفية */
+.section:not(.section--beige) + .section:not(.section--beige),
+.section--beige + .section--beige { border-top: 1px solid var(--line); }
+
+/* ظهور تدريجي عند التمرير */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* =========================================================
+   10) الخطوات
+   ========================================================= */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.step { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border-radius: var(--radius); padding: 20px; }
+.step-num {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--red); color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-brand); font-weight: 700; font-size: 1.2rem;
+}
+.step h3 { font-size: 1.05rem; }
+.step p { color: var(--gray); font-size: .95rem; }
+
+/* =========================================================
+   11) الاستمارة
+   ========================================================= */
+.form-card {
+  max-width: 720px; margin-inline: auto; background: var(--white);
+  border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: var(--radius); padding: 24px;
+}
+.form-grid { display: grid; gap: 0 20px; }
+.field { margin-bottom: 18px; }
+.field label, .field .label { display: block; font-weight: 700; margin-bottom: 6px; font-size: .95rem; }
+.field .opt { font-weight: 400; color: var(--gray); font-size: .85rem; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  border: 1.5px solid #CFC6B4; border-radius: var(--radius-sm);
+  font: inherit; color: var(--black); background: var(--white);
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--black); box-shadow: 0 0 0 3px var(--gold); }
+.field [aria-invalid="true"] { border-color: var(--red); }
+.field input[type="tel"], .field input[type="email"] { direction: ltr; }
+html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="email"] { text-align: right; }
+.field-error { display: block; color: var(--red); font-size: .88rem; font-weight: 600; margin-top: 6px; }
+.field-error:empty { display: none; }
+.consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; font-weight: 600; }
+.consent input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--red); cursor: pointer; }
+.hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.form-card { position: relative; }
+.form-note { font-size: .85rem; color: var(--gray); margin-top: 12px; text-align: center; }
+
+.form-msg { border-radius: var(--radius); padding: 24px; text-align: center; }
+.form-msg svg { width: 52px; height: 52px; margin: 0 auto 12px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.form-msg--ok { background: var(--beige); border-top: 4px solid var(--gold); font-size: 1.1rem; font-weight: 700; }
+.form-msg--ok svg { stroke: var(--black); }
+.form-msg--err { margin-top: 16px; background: #FFF0F0; border: 1px solid #F3B5B5; font-weight: 700; }
+.form-msg--err .btn { margin-top: 12px; }
+.form-msg--err svg { stroke: var(--red); width: 40px; height: 40px; }
+
+/* =========================================================
+   12) الأسئلة الشائعة
+   ========================================================= */
+.faq { max-width: 760px; margin-inline: auto; display: grid; gap: 12px; }
+.faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 16px 20px; min-height: 56px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq .plus { flex: none; width: 22px; height: 22px; position: relative; }
+.faq .plus::before, .faq .plus::after {
+  content: ""; position: absolute; inset: 50% 0 auto; height: 2.5px; margin-top: -1.25px;
+  background: var(--red); border-radius: 2px; transition: transform .2s;
+}
+.faq .plus::after { transform: rotate(90deg); }
+.faq details[open] .plus::after { transform: rotate(0); }
+.faq details[open] summary { border-bottom: 1px solid var(--line); }
+.faq .answer { padding: 16px 20px 20px; color: var(--gray); }
+
+/* =========================================================
+   13) التذييل
+   ========================================================= */
+.footer { background: var(--beige); padding-block: 48px 104px; border-top: 4px solid var(--gold); }
+.footer-grid { display: grid; gap: 32px; }
+.footer-tagline { margin-top: 8px; color: var(--gray); font-weight: 600; }
+.footer h4 { margin: 0 0 12px; font-size: 1rem; }
+.footer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.footer-list a, .footer-list button {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  color: var(--gray); text-decoration: none; background: none; border: 0; padding: 0;
+  font: inherit; cursor: pointer; text-align: start;
+}
+.footer-list a:hover, .footer-list button:hover { color: var(--red); }
+.footer-list svg { width: 20px; height: 20px; flex: none; fill: var(--black); }
+.copyright { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--gray); }
+
+/* =========================================================
+   14) النوافذ القانونية
+   ========================================================= */
+.modal {
+  width: min(680px, calc(100% - 32px)); max-height: calc(100% - 48px);
+  border: 0; border-radius: var(--radius); padding: 0; color: var(--black);
+}
+.modal::backdrop { background: rgba(0,0,0,.45); }
+.modal-head {
+  position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--white); padding: 16px 20px; border-bottom: 1px solid var(--line);
+}
+.modal-head h2 { font-size: 1.2rem; }
+.modal-close {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--beige); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.modal-close svg { width: 20px; height: 20px; stroke: var(--black); stroke-width: 2.2; stroke-linecap: round; }
+.modal-body { padding: 20px; }
+.modal-body h3 { font-size: 1rem; margin: 18px 0 6px; }
+.modal-body h3:first-child { margin-top: 0; }
+.modal-body p, .modal-body li { color: var(--gray); }
+.modal-body ul { padding-inline-start: 20px; margin: 0; }
+
+/* =========================================================
+   15) زر واتساب العائم (أسفل اليسار)
+   ========================================================= */
+.wa-float {
+  position: fixed; bottom: 20px; left: 20px; z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--whatsapp); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.2); transition: transform .2s;
+}
+.wa-float:hover { transform: scale(1.06); }
+.wa-float svg { width: 30px; height: 30px; fill: var(--white); }
+
+/* =========================================================
+   16) الشاشات الأكبر
+   ========================================================= */
+@media (min-width: 640px) {
+  .hero-btns { flex-direction: row; flex-wrap: wrap; }
+  .features, .steps { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .m-benefits { grid-template-columns: 1fr 1fr; }
+  .m-reassure, .m-banner { padding: 28px 32px; }
+  .field--full { grid-column: 1 / -1; }
+  .form-card { padding: 32px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  :root { --header-h: 76px; }
+  .section { padding-block: 96px; }
+  .section-head h2 { font-size: 2.25rem; }
+  .menu-btn { display: none; }
+  .nav { position: static; display: flex; flex-direction: row; gap: 24px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .nav a { padding: 0; border: 0; font-size: .95rem; display: inline-flex; align-items: center; }
+  .nav .btn { display: none; }
+  .header-cta { display: inline-flex; }
+  .hero { padding-block: 96px; }
+  .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 64px; }
+  .hero h1 { font-size: 3rem; }
+  .hero-visual { padding: 56px 32px; }
+  .hero-visual > svg { width: 160px; height: 160px; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .program, .program-info, .offers { grid-template-columns: repeat(3, 1fr); }
+  .method-head h2 { font-size: 2.5rem; }
+  .m-steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .m-step:not(:last-child)::after {      /* خط أفقي بين البطاقات في الحاسوب */
+    left: auto; bottom: auto; top: 50%; height: 0; width: 38px;
+    inset-inline-end: -40px; border-inline-start: 0; border-top: 2px dotted var(--red);
+  }
+  .m-banner { font-size: 1.25rem; text-align: center; }
+  .story { grid-template-columns: 260px 1fr; gap: 56px; max-width: 980px; }
+  .photo-frame { --photo-size: 200px; }
+  .story-media { position: sticky; top: calc(var(--header-h) + 24px); }
+  .story-text h2 { font-size: 2.25rem; }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .step { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  .wa-float { bottom: 28px; left: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- رموز SVG تُستعمل عدة مرات -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sw-logo" viewBox="0 0 100 100">
+    <path d="M22 94 V74.6 A36 36 0 1 1 78 74.6 V94" fill="none" stroke="#000000" stroke-width="6"/>
+    <path d="M29 94 V70.5 A28 28 0 1 1 71 70.5 V94" fill="none" stroke="#DD0000" stroke-width="6"/>
+    <path d="M36 94 V66.3 A20 20 0 1 1 64 66.3 V94" fill="none" stroke="#FFCE00" stroke-width="6"/>
+    <circle cx="50" cy="48" r="5" fill="#DD0000"/>
+    <path d="M45 94 L48.6 62 M55 94 L51.4 62" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 97 H90" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1118.1-5.2c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5A11.8 11.8 0 001.7 17.7L0 24l6.4-1.7A11.8 11.8 0 0024 12c0-3.2-1.2-6.1-3.5-8.5z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none"/></symbol>
+</svg>
+
+<!--
+  الترجمة: النص العربي داخل العنصر، والفرنسي في الخاصية data-fr (يقبل HTML).
+  data-fr-ph = placeholder بالفرنسية. النصوص الطويلة (النوافذ القانونية) في كتلتين: .only-ar و .only-fr
+-->
+
+<!-- =========================================================
+     1) الشريط العلوي
+     ========================================================= -->
+<header class="header">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="Sprachweg">
+      <svg aria-hidden="true"><use href="#sw-logo"/></svg>
+      <span class="logo-text">Sprach<span class="weg">weg</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+      <a href="#why" data-fr="Pourquoi nous">لماذا نحن</a>
+      <a href="#method" data-fr="Notre méthode">طريقتنا</a>
+      <a href="#program" data-fr="Programme">البرنامج</a>
+      <a href="#story" data-fr="Mon histoire">قصتي</a>
+      <a href="#offers" data-fr="Nos offres">العروض</a>
+      <a href="#how" data-fr="Comment ça marche">كيف نشتغل</a>
+      <a href="#faq" data-fr="FAQ">الأسئلة الشائعة</a>
+      <a href="#register" class="btn btn--primary" data-fr="Cours d'essai gratuit">احجز حصة مجانية</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn" type="button" lang="fr" aria-label="Passer en français">FR</button>
+      <a href="#register" class="btn btn--primary btn--sm header-cta" data-fr="Cours d'essai gratuit">احجز حصة مجانية</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" data-fr-aria="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- =========================================================
+     2) القسم الرئيسي
+     ========================================================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag" data-fr="Votre chemin vers l'Allemagne">طريقك إلى ألمانيا</span>
+      <h1 data-fr="Apprenez l'allemand avec des professeurs allemands, <span class='accent'>de A1 à B1</span>">
+        تعلّم الألمانية مع أساتذة ألمان، <span class="accent">من <span class="latin">A1</span> إلى <span class="latin">B1</span></span>
+      </h1>
+      <p class="hero-sub" data-fr="Des cours en direct en ligne, en petits groupes, pour préparer vos études, votre travail ou votre Ausbildung en Allemagne.">
+        حصص مباشرة أونلاين في مجموعات صغيرة، لتستعد للدراسة أو العمل أو الـ<span class="latin">Ausbildung</span> في ألمانيا.
+      </p>
+      <div class="hero-btns">
+        <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Réservez votre cours d'essai gratuit">احجز حصتك التجريبية المجانية</a>
+        <a href="#program" class="btn btn--outline">
+          <span data-fr="Découvrir le programme">اكتشف البرنامج</span>
+          <svg class="dir-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg><use href="#sw-logo"/></svg>
+      <div class="level-track">
+        <span class="level-pill">A1</span><span class="sep"></span>
+        <span class="level-pill">A2</span><span class="sep"></span>
+        <span class="level-pill level-pill--goal">B1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3) لماذا Sprachweg — 6 مميزات
+     ========================================================= -->
+<section class="section section--beige" id="why">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-fr="Pourquoi Sprachweg ?">لماذا <span class="latin">Sprachweg</span>؟</h2>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path class="hl" d="M9 21h6"/></svg></div>
+        <h3 data-fr="Professeurs allemands qualifiés">أساتذة ألمان متخصصون</h3>
+        <p data-fr="Vous apprenez avec des professeurs dont l'allemand est la langue maternelle.">تتعلّم مع أساتذة لغتهم الأم هي الألمانية.</p>
+      </article>
+      <article class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5"/><path class="hl" d="M14 15.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2 6 5"/></svg></div>
+        <h3 data-fr="Groupes à effectif limité">مجموعات محدودة العدد</h3>
+        <p data-fr="Peu d'étudiants par groupe, pour que chacun puisse parler.">عدد محدود في كل فوج، ليجد كل طالب فرصته للكلام.</p>
+      </article>
+      <article class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path class="hl" d="M8 10h8M8 13h5"/></svg></div>
+        <h3 data-fr="Accompagnement en darija">دعم بالدارجة</h3>
+        <p data-fr="Une question ? On vous répond en darija.">عندك سؤال؟ نجاوبك بالدارجة.</p>
+      </article>
+      <article class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/><path class="hl" d="M8 16l2 2 4-4"/></svg></div>
+        <h3 data-fr="Préparation Goethe &amp; telc">تحضير لامتحانات <span class="latin">Goethe</span> و<span class="latin">telc</span></h3>
+        <p data-fr="Une préparation ciblée aux examens officiels.">تحضير موجّه للامتحانات الرسمية.</p>
+      </article>
+      <article class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path class="hl" d="M9 2h6"/></svg></div>
+        <h3 data-fr="Examen blanc à la fin de chaque niveau">امتحان تجريبي في نهاية كل مستوى</h3>
+        <p data-fr="Pour connaître votre vrai niveau avant de passer au suivant.">لتعرف مستواك الحقيقي قبل الانتقال إلى المستوى التالي.</p>
+      </article>
+      <article class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="hl" d="M10 14.5l1.5 1.5 3-3"/></svg></div>
+        <h3 data-fr="Cours d'essai gratuit">حصة تجريبية مجانية</h3>
+        <p data-fr="Essayez avant de vous inscrire, sans engagement.">جرّب قبل التسجيل، بدون أي التزام.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     طريقتنا — ألمانية 100% من الحصة الأولى
+     ========================================================= -->
+<section class="section" id="method">
+  <div class="container">
+
+    <!-- 1) العنوان والمقدمة -->
+    <div class="section-head method-head reveal">
+      <h2 data-fr="100 % allemand dès le premier cours <span aria-hidden='true'>🇩🇪</span>">ألمانية 100% من الحصة الأولى <span aria-hidden="true">🇩🇪</span></h2>
+      <p class="method-sub" data-fr="Apprends l'allemand comme tu as appris ta langue maternelle : avec des images, des gestes et la parole, sans traduction.">تعلّم الألمانية كما تعلّمت لغتك الأم: بالصور والحركات والكلام، بدون ترجمة.</p>
+      <p data-fr="Chez Sprachweg, le professeur allemand te parle uniquement en allemand dès le premier jour. Pas de panique, tu ne seras pas perdu ! Il t'explique tout avec des images, des gestes et des exemples, étape par étape, jusqu'à ce que tu comprennes par toi-même.">في <span dir="ltr">Sprachweg</span>، الأستاذ الألماني يتكلم معك بالألمانية فقط من اليوم الأول. لا تقلق، لن تضيع! يشرح لك كل شيء بالصور والحركات والأمثلة، خطوة بخطوة، حتى تفهم وحدك.</p>
+    </div>
+
+    <!-- 2) كيف تتعلم معنا؟ — 3 خطوات -->
+    <h3 class="method-h3 reveal" data-fr="Comment tu apprends avec nous ?">كيف تتعلم معنا؟</h3>
+    <ol class="m-steps">
+      <li class="m-step reveal">
+        <div class="m-step-top">
+          <span class="m-num">1</span>
+          <span class="m-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="hl" cx="12" cy="12" r="3"/></svg></span>
+        </div>
+        <h4 data-fr="Tu écoutes et tu vois">تسمع وترى</h4>
+        <p data-fr="Le professeur dit le mot et te montre son sens avec une image ou un geste.">الأستاذ يقول الكلمة ويُريك معناها بصورة أو حركة.</p>
+      </li>
+      <li class="m-step reveal">
+        <div class="m-step-top">
+          <span class="m-num">2</span>
+          <span class="m-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/><path class="hl" d="M12 7v3M10.5 8.5h3"/></svg></span>
+        </div>
+        <h4 data-fr="Tu comprends seul">تفهم وحدك</h4>
+        <p data-fr="Ton cerveau relie directement le mot à son sens, sans passer par l'arabe ou le français.">دماغك يربط الكلمة بمعناها مباشرة، بدون أن تمر بالعربية.</p>
+      </li>
+      <li class="m-step reveal">
+        <div class="m-step-top">
+          <span class="m-num">3</span>
+          <span class="m-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path class="hl" d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+        </div>
+        <h4 data-fr="Tu parles">تتكلم</h4>
+        <p data-fr="Tu répètes, tu réponds et tu parles dès le premier cours. La grammaire, tu la comprends par les exemples, pas par cœur.">تعاود، تجاوب، وتتكلم من الحصة الأولى. والقواعد تفهمها من الأمثلة، وليس بالحفظ.</p>
+      </li>
+    </ol>
+
+    <!-- 3) لماذا هذه الطريقة ناجحة؟ — 4 فوائد -->
+    <h3 class="method-h3 reveal" data-fr="Pourquoi cette méthode fonctionne ?">لماذا هذه الطريقة ناجحة؟</h3>
+    <div class="m-benefits">
+      <div class="m-benefit reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 01-1-9.9A6 6 0 0117.7 7 4.5 4.5 0 0117 18z"/><path class="hl" d="M9 21h.01M6 22.5h.01"/></svg></span>
+        <div>
+          <h4 data-fr="Tu penses en allemand">تفكّر بالألمانية</h4>
+          <p data-fr="Sans traduire, tu comprends et tu parles plus vite.">حين لا تترجم، تصبح أسرع في الفهم والكلام.</p>
+        </div>
+      </div>
+      <div class="m-benefit reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle class="hl" cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
+        <div>
+          <h4 data-fr="Tu retiens mieux">تتذكر أكثر</h4>
+          <p data-fr="Un mot associé à une image ou un geste reste plus longtemps en mémoire.">الكلمة المرتبطة بصورة أو حركة تبقى في الذاكرة مدة أطول.</p>
+        </div>
+      </div>
+      <div class="m-benefit reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path class="hl" d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span>
+        <div>
+          <h4 data-fr="Chaque minute en allemand">كل دقيقة بالألمانية</h4>
+          <p data-fr="Tu écoutes et tu parles bien plus que dans un cours expliqué dans ta langue.">تسمع وتتكلم أكثر بكثير من درس يُشرح بالعربية.</p>
+        </div>
+      </div>
+      <div class="m-benefit reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/><path class="hl" d="M7 15h10"/></svg></span>
+        <div>
+          <h4 data-fr="Une méthode scientifiquement reconnue">طريقة مثبتة علميًا</h4>
+          <p data-fr="C'est aussi l'approche utilisée au Goethe-Institut.">وهي نفس طريقة التعليم المعتمدة في <span dir="ltr">Goethe-Institut</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4) خايف ما تفهمش؟ -->
+    <div class="m-reassure reveal">
+      <h3 data-fr="Peur de ne pas comprendre ? <span aria-hidden='true'>🤔</span>">خايف ما تفهمش؟ <span aria-hidden="true">🤔</span></h3>
+      <p data-fr="C'est normal, tout le monde se pose la question ! Le professeur commence de zéro, doucement, avec des mots simples et des images claires. Après quelques cours, tu seras surpris de tout ce que tu comprends. Et pour l'organisation, les horaires et tes questions, on te répond en darija pour que tu sois toujours à l'aise.">عادي، هذا سؤال يطرحه الجميع! الأستاذ يبدأ معك من الصفر وبالشوية، بكلمات بسيطة وصور واضحة. وبعد حصص قليلة ستتفاجأ بنفسك كيف تفهم. وكل ما يخص التنظيم والمواعيد والأسئلة نجاوبك عليه بالدارجة، حتى تكون مرتاح دائمًا.</p>
+    </div>
+
+    <!-- 5) الشريط الأسود -->
+    <div class="m-banner reveal">
+      <p data-fr="En cours : <mark>100 % allemand</mark> avec un professeur allemand.">داخل الحصة: <mark>ألمانية 100%</mark> مع أستاذ ألماني.</p>
+      <p data-fr="En dehors : accompagnement et soutien <mark>en darija</mark>.">خارج الحصة: مرافقة ودعم <mark>بالدارجة</mark>.</p>
+    </div>
+
+    <!-- 6) زر الحجز -->
+    <div class="m-cta reveal">
+      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Essaie toi-même : réserve ton cours d'essai gratuit">جرّب بنفسك: احجز حصتك التجريبية المجانية</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     4) البرنامج
+     ========================================================= -->
+<section class="section" id="program">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-fr="Le programme">البرنامج</h2>
+      <p data-fr="Un parcours clair en trois niveaux, de A1 à B1.">مسار واضح من ثلاثة مستويات، من <span class="latin">A1</span> إلى <span class="latin">B1</span>.</p>
+    </div>
+    <div class="program">
+      <article class="level-card">
+        <div class="level-code">A1</div>
+        <h3 data-fr="Débutant">المبتدئ</h3>
+        <span class="dur" data-fr="2 mois">شهران</span>
+        <p data-fr="Les bases : se présenter, les phrases du quotidien, comprendre des questions simples.">الأساسيات: التعريف بنفسك، جمل الحياة اليومية، وفهم الأسئلة البسيطة.</p>
+      </article>
+      <article class="level-card">
+        <div class="level-code">A2</div>
+        <h3 data-fr="Élémentaire">الأساسي</h3>
+        <span class="dur" data-fr="2 mois">شهران</span>
+        <p data-fr="Se débrouiller dans les situations courantes : courses, rendez-vous, démarches.">التعامل مع المواقف اليومية: التسوق، المواعيد، والإجراءات البسيطة.</p>
+      </article>
+      <article class="level-card">
+        <div class="level-code">B1</div>
+        <h3 data-fr="Intermédiaire">المتوسط</h3>
+        <span class="dur" data-fr="2 mois">شهران</span>
+        <p data-fr="Parler avec plus d'autonomie, pour les études, le travail et l'Ausbildung.">الحديث باستقلالية أكبر في مواضيع الدراسة والعمل والـ<span class="latin">Ausbildung</span>.</p>
+      </article>
+    </div>
+    <div class="program-info">
+      <div><span class="dot"></span><p data-fr="Cours <strong>en direct en ligne</strong>, en vidéo avec le professeur.">حصص <strong>مباشرة أونلاين</strong> بالفيديو مع الأستاذ.</p></div>
+      <div><span class="dot"></span><p data-fr="<strong>Petits groupes</strong> pour participer à chaque séance.">في <strong>مجموعات صغيرة</strong> لتشارك في كل حصة.</p></div>
+      <div><span class="dot"></span><p data-fr="Indiquez-nous <strong>l'horaire qui vous convient</strong> lors de l'inscription.">أخبرنا <strong>بالوقت المناسب لك</strong> عند التسجيل.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     6) قصتي مع ألمانيا — الصورة: khalid.jpg بجانب index.html
+     ========================================================= -->
+<section class="section" id="story">
+  <div class="container story">
+    <div class="story-media reveal">
+      <div class="photo-frame">
+        <img src="khalid.jpg" alt="خالد – مسؤول الطلبة والمرافقة في Sprachweg"
+             data-fr-alt="Khalid – responsable des élèves et de l'accompagnement chez Sprachweg"
+             width="800" height="1000" loading="lazy" decoding="async"
+             onerror="this.parentNode.classList.add('is-broken')">
+        <span class="photo-fallback" aria-hidden="true">خ</span>
+      </div>
+      <span class="flag-bar" aria-hidden="true"></span>
+      <div class="story-person">
+        <strong data-fr="Khalid">خالد</strong>
+        <span data-fr="Responsable des élèves et de l'accompagnement">مسؤول الطلبة والمرافقة</span>
+      </div>
+    </div>
+
+    <div class="story-text reveal">
+      <h2 data-fr="Mon histoire avec l'Allemagne">قصتي مع ألمانيا</h2>
+
+      <p data-fr="J'ai toujours rêvé de l'Europe. Après mon bac, j'ai tenté la France… et j'ai reçu 14 refus d'universités françaises.">كنت دائمًا أحلم بأوروبا. بعد البكالوريا جرّبت فرنسا وقمت بكل الإجراءات… وحصلت على 14 رفضًا من الجامعات الفرنسية.</p>
+
+      <p data-fr="Je n'ai pas abandonné : un diplôme en informatique au Maroc, puis j'ai découvert ma vraie passion, le sport, en devenant entraîneur adjoint bénévole de football pour enfants.">لم أستسلم. درست المعلوميات وحصلت على دبلوم في المغرب، ثم اكتشفت شغفي الحقيقي: الرياضة. اشتغلت متطوعًا كمساعد مدرب كرة قدم للأطفال.</p>
+
+      <p data-fr="Avec la vague de l'Ausbildung, j'ai voulu réunir ma passion et l'Allemagne. Le chemin n'a pas été direct : je suis arrivé avec une autre formation, puis je suis revenu à mon rêve.">حين جاءت موجة الـ<span dir="ltr">Ausbildung</span> قلت: لماذا لا أجمع بين شغفي وألمانيا؟ البداية كانت صعبة والطريق لم يكن مباشرًا: دخلت ألمانيا بتكوين آخر، ثم رجعت إلى حلمي.</p>
+
+      <p data-fr="Aujourd'hui, je suis en 3e année d'Ausbildung de Sportfachmann, titulaire de la licence d'entraîneur de football C et de la licence Kinderturnen, et je gère des projets sportifs dans une association qui aide les enfants issus de l'immigration à s'intégrer en Allemagne.">اليوم أنا في السنة الثالثة من <span dir="ltr">Ausbildung</span> كـ<span dir="ltr">Sportfachmann</span>، حصلت على رخصة مدرب كرة القدم (<span dir="ltr">C-Lizenz</span>) ورخصة <span dir="ltr">Kinderturnen</span>، وأشتغل مسؤولًا عن مشاريع رياضية في جمعية تساعد الأطفال من أصول مهاجرة على الاندماج في ألمانيا.</p>
+
+      <blockquote class="story-quote">
+        <p data-fr="Un refus n'est pas une fin, et la langue est la première porte. C'est pour ça que j'accompagne les élèves de Sprachweg.">الرفض ليس النهاية، واللغة هي أول باب. لهذا أرافق طلبة <span dir="ltr">Sprachweg</span>: باش نسهّل عليك الطريق اللي مشيت فيه.</p>
+        <footer data-fr="— Khalid, responsable des élèves et de l'accompagnement">— خالد، مسؤول الطلبة والمرافقة</footer>
+      </blockquote>
+
+      <div class="chips">
+        <span class="chip" data-fr="Ausbildung Sportfachmann – 3e année"><span dir="ltr">Ausbildung Sportfachmann</span> – السنة الثالثة</span>
+        <span class="chip"><span dir="ltr">C-Lizenz Fußballtrainer</span></span>
+        <span class="chip"><span dir="ltr">C-Lizenz Kinderturnen</span></span>
+      </div>
+
+      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Réserve ton cours d'essai gratuit">احجز حصتك التجريبية المجانية</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     5) العروض
+     لتغيير سعر: عدّل الرقم في .offer-value و .offer-old، وفي خيار القائمة المطابق داخل الاستمارة.
+     ========================================================= -->
+<section class="section section--beige" id="offers">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-fr="Nos offres">عروضنا</h2>
+    </div>
+
+    <!-- هدية الفوج الأول — تختفي تلقائيًا بعد GIFT_LAST_DAY (انظر أعلى <script>) -->
+    <div class="gift" id="giftBanner">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3.5 6.5 8 12 8zM12 8s1.5-5 4-4.5S17.5 8 12 8z"/></svg>
+      <p data-fr="<strong>Cadeau pour la 1<sup>re</sup> promotion :</strong> le prix inclut la préparation du dossier de candidature (<span class='latin'>Bewerbung</span>) et la préparation à l'entretien (<span class='latin'>Gespräch</span>) — pour toute inscription avant le 15 janvier 2027.">
+        <strong>هدية الفوج الأول:</strong> السعر يشمل تحضير ملف <span class="latin">Bewerbung</span> + التحضير لمقابلة <span class="latin">Gespräch</span> — للتسجيل قبل 15 يناير 2027.
+      </p>
+    </div>
+
+    <div class="offers">
+      <!-- العرض 1: شهري -->
+      <article class="offer">
+        <h3 data-fr="Mensuel">شهريًا</h3>
+        <div class="offer-price">
+          <span class="offer-value">700</span>
+          <span class="offer-unit" data-fr="MAD / mois">درهم / الشهر</span>
+        </div>
+        <p class="offer-sub" data-fr="Payez mois par mois">ادفع شهرًا بشهر</p>
+        <div class="offer-spacer"></div>
+        <a href="#register" class="btn btn--primary btn--block" data-offer="monthly" data-fr="Choisir cette offre">اختر هذا العرض</a>
+      </article>
+
+      <!-- العرض 2: مستوى كامل -->
+      <article class="offer">
+        <h3 data-fr="Niveau complet">مستوى كامل</h3>
+        <div class="offer-price">
+          <span class="offer-value">1200</span>
+          <span class="offer-unit" data-fr="MAD">درهم</span>
+          <del class="offer-old"><span class="sr-only" data-fr="Ancien prix :">السعر السابق:</span> 1400</del>
+        </div>
+        <p class="offer-sub" data-fr="2 mois · 1 niveau">شهران · مستوى واحد</p>
+        <span class="offer-badge" data-fr="-14 % · 200 MAD d'économie">خصم 14% · وفّر 200 درهم</span>
+        <div class="offer-spacer"></div>
+        <a href="#register" class="btn btn--primary btn--block" data-offer="level" data-fr="Choisir cette offre">اختر هذا العرض</a>
+      </article>
+
+      <!-- العرض 3: البرنامج كاملًا (مميّز) -->
+      <article class="offer offer--featured">
+        <span class="offer-top" data-fr="Le plus avantageux">الأكثر توفيرًا</span>
+        <h3 data-fr="Programme complet <span class='ltr latin'>A1 → A2 → B1</span>">البرنامج كاملًا <span class="ltr latin">A1 → A2 → B1</span></h3>
+        <div class="offer-price">
+          <span class="offer-value">3400</span>
+          <span class="offer-unit" data-fr="MAD">درهم</span>
+          <del class="offer-old"><span class="sr-only" data-fr="Ancien prix :">السعر السابق:</span> 4200</del>
+        </div>
+        <p class="offer-sub" data-fr="3 niveaux · de A1 à B1">3 مستويات · من <span class="latin">A1</span> إلى <span class="latin">B1</span></p>
+        <span class="offer-badge" data-fr="-19 % · 800 MAD d'économie">خصم 19% · وفّر 800 درهم</span>
+        <div class="offer-spacer"></div>
+        <a href="#register" class="btn btn--light btn--block" data-offer="full" data-fr="Choisir cette offre">اختر هذا العرض</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7) كيف نشتغل
+     ========================================================= -->
+<section class="section section--beige" id="how">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-fr="Comment ça marche ?">كيف تعمل الدروس؟</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="step-num">1</span><div>
+        <h3 data-fr="Cours d'essai gratuit">الحصة التجريبية المجانية</h3>
+        <p data-fr="Réservez via le formulaire ci-dessous.">احجزها عبر الاستمارة أسفله.</p></div></li>
+      <li class="step"><span class="step-num">2</span><div>
+        <h3 data-fr="Test de niveau">اختبار المستوى</h3>
+        <p data-fr="Pour vous placer dans le bon groupe.">لنضعك في الفوج المناسب.</p></div></li>
+      <li class="step"><span class="step-num">3</span><div>
+        <h3 data-fr="Inscription et paiement">التسجيل والدفع</h3>
+        <p data-fr="Par lien de paiement sécurisé, par carte bancaire.">عبر رابط دفع آمن بالبطاقة البنكية.</p></div></li>
+      <li class="step"><span class="step-num">4</span><div>
+        <h3 data-fr="Commencez avec votre groupe">ابدأ مع فوجك</h3>
+        <p data-fr="Cours en direct, et examen blanc à la fin de chaque niveau.">حصص مباشرة، وامتحان تجريبي في نهاية كل مستوى.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- =========================================================
+     8) استمارة التسجيل — تُرسل إلى info@sprachweg.ma عبر Web3Forms
+     ========================================================= -->
+<section class="section" id="register">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-fr="Inscription / cours d'essai">التسجيل والحصة التجريبية</h2>
+      <p data-fr="Remplissez le formulaire, nous vous contactons sur WhatsApp.">املأ الاستمارة، وسنتواصل معك عبر واتساب.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="regForm" novalidate>
+        <!-- حقل فخّ للروبوتات: يبقى مخفيًا وفارغًا -->
+        <div class="hp" aria-hidden="true">
+          <label>botcheck <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="f-name" data-fr="Nom complet">الاسم الكامل</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="field-error" id="e-name" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-wa" data-fr="Numéro WhatsApp">رقم الواتساب</label>
+            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required
+                   placeholder="+212 6XX XX XX XX" aria-describedby="e-wa">
+            <span class="field-error" id="e-wa" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-email"><span data-fr="E-mail">البريد الإلكتروني</span> <span class="opt" data-fr="(facultatif)">(اختياري)</span></label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email"
+                   placeholder="nom@exemple.com" aria-describedby="e-email">
+            <span class="field-error" id="e-email" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-city" data-fr="Ville">المدينة</label>
+            <input id="f-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="e-city">
+            <span class="field-error" id="e-city" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-level" data-fr="Votre niveau actuel">مستواك الحالي</label>
+            <select id="f-level" name="level" required aria-describedby="e-level">
+              <option value="" selected disabled data-fr="Choisissez…">اختر…</option>
+              <option value="beginner" data-fr="Grand débutant">مبتدئ تمامًا</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="unknown" data-fr="Je ne sais pas">لا أعرف</option>
+            </select>
+            <span class="field-error" id="e-level" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-offer" data-fr="Offre choisie">العرض المختار</label>
+            <select id="f-offer" name="offer" required aria-describedby="e-offer">
+              <option value="" selected disabled data-fr="Choisissez…">اختر…</option>
+              <option value="monthly" data-fr="Mensuel – 700 MAD">شهري – 700 درهم</option>
+              <option value="level" data-fr="Niveau complet – 1200 MAD">مستوى كامل – 1200 درهم</option>
+              <option value="full" data-fr="Programme complet – 3400 MAD">البرنامج كاملًا – 3400 درهم</option>
+              <option value="trial" data-fr="Seulement le cours d'essai">أريد الحصة التجريبية فقط</option>
+            </select>
+            <span class="field-error" id="e-offer" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-time" data-fr="Horaire préféré">الوقت المناسب لك</label>
+            <select id="f-time" name="time" required aria-describedby="e-time">
+              <option value="" selected disabled data-fr="Choisissez…">اختر…</option>
+              <option value="morning" data-fr="Le matin">صباحًا</option>
+              <option value="afternoon" data-fr="L'après-midi">بعد الظهر</option>
+              <option value="evening" data-fr="Le soir">مساءً</option>
+            </select>
+            <span class="field-error" id="e-time" aria-live="polite"></span>
+          </div>
+
+          <div class="field field--full">
+            <label for="f-msg"><span data-fr="Message">رسالة</span> <span class="opt" data-fr="(facultatif)">(اختياري)</span></label>
+            <textarea id="f-msg" name="message" rows="4"></textarea>
+          </div>
+
+          <div class="field field--full">
+            <label class="consent" for="f-consent">
+              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
+              <span data-fr="J'accepte que Sprachweg me contacte au sujet de mon inscription.">أوافق على أن تتواصل معي <span class="latin">Sprachweg</span> بخصوص التسجيل</span>
+            </label>
+            <span class="field-error" id="e-consent" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block" id="submitBtn">
+          <span id="submitLabel" data-fr="Envoyer">إرسال</span>
+        </button>
+        <p class="form-note" data-fr="Le cours d'essai est gratuit et sans engagement.">الحصة التجريبية مجانية وبدون أي التزام.</p>
+
+        <!-- رسالة الخطأ -->
+        <div class="form-msg form-msg--err" id="formError" role="alert" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          <p data-fr="Un problème est survenu. Réessayez ou écrivez-nous directement par e-mail :">وقع مشكل، عاود المحاولة أو راسلنا مباشرة على البريد:</p>
+          <a class="btn btn--outline" href="mailto:info@sprachweg.ma"><span class="ltr">info@sprachweg.ma</span></a>
+        </div>
+      </form>
+
+      <!-- رسالة النجاح -->
+      <div class="form-msg form-msg--ok" id="formSuccess" role="status" tabindex="-1" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
+        <p data-fr="Merci ! Nous avons bien reçu votre demande et nous vous contacterons sur WhatsApp sous 24 heures.">شكرًا! توصلنا بطلبك وغادي نتواصلو معاك فالواتساب خلال 24 ساعة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     9) الأسئلة الشائعة
+     ========================================================= -->
+<section class="section section--beige" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-fr="Questions fréquentes">الأسئلة الشائعة</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span data-fr="Comment se déroulent les cours ?">كيف تتم الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="En direct en ligne avec le professeur, en vidéo, en petits groupes.">مباشرة أونلاين مع الأستاذ، مع فيديو، في مجموعات صغيرة.</div>
+      </details>
+      <details>
+        <summary><span data-fr="Les cours sont-ils enregistrés ?">هل تسجّلون الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Non, les cours sont uniquement en direct : la présence est donc importante.">لا، الحصص مباشرة فقط، لذلك الحضور مهم.</div>
+      </details>
+      <details>
+        <summary><span data-fr="Comment payer ?">كيف أدفع؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Par un lien de paiement sécurisé, par carte bancaire, en euros ou l'équivalent.">عبر رابط دفع آمن بالبطاقة البنكية، باليورو أو ما يعادله.</div>
+      </details>
+      <details>
+        <summary><span data-fr="Le cours d'essai est-il gratuit ?">هل الحصة التجريبية مجانية؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Oui, sans aucun engagement.">نعم، بدون أي التزام.</div>
+      </details>
+      <details>
+        <summary><span data-fr="Et si je rate un cours ?">ماذا لو فاتتني حصة؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="Nous vous contactons pour trouver la meilleure solution selon votre situation.">نتواصل معك لنرى أفضل حل حسب الحالة.</div>
+      </details>
+      <details>
+        <summary><span data-fr="Puis-je être remboursé ?">هل يمكن استرجاع المال؟</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer" data-fr="[Politique de remboursement]">[سياسة الاسترجاع]</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     10) التذييل
+     ========================================================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Sprachweg">
+          <svg aria-hidden="true"><use href="#sw-logo"/></svg>
+          <span class="logo-text">Sprach<span class="weg">weg</span></span>
+        </a>
+        <p class="footer-tagline" data-fr="Votre chemin vers l'Allemagne">طريقك إلى ألمانيا</p>
+      </div>
+
+      <div>
+        <h4 data-fr="Contact">تواصل معنا</h4>
+        <ul class="footer-list">
+          <li><a href="mailto:info@sprachweg.ma">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.8-8 5-8-5V17h16z"/></svg>
+            <span class="ltr">info@sprachweg.ma</span></a></li>
+          <li class="js-wa-item"><a class="js-wa" href="#" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a></li>
+          <li><a href="https://www.instagram.com/sprachweg.ma/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
+            <span class="ltr">@sprachweg.ma</span></a></li>
+          <li><a href="https://www.facebook.com/Sprachweg.ma" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>
+            <span class="ltr">Sprachweg.ma</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-fr="Informations">معلومات</h4>
+        <ul class="footer-list">
+          <li><button type="button" data-open="m-legal">Mentions légales / Impressum</button></li>
+          <li><button type="button" data-open="m-privacy" data-fr="Politique de confidentialité">سياسة الخصوصية</button></li>
+          <li><button type="button" data-open="m-terms" data-fr="Conditions d'inscription et de remboursement">شروط التسجيل والاسترجاع</button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year">2026</span> Sprachweg · <span data-fr="Ce site n'utilise ni cookies ni outils de suivi.">هذا الموقع لا يستعمل ملفات تعريف الارتباط (cookies) ولا أدوات تتبّع.</span></p>
+  </div>
+</footer>
+
+<!-- =========================================================
+     النوافذ القانونية — استبدل كل ما بين [ ] بنصوصك
+     ========================================================= -->
+<dialog class="modal" id="m-legal" aria-labelledby="m-legal-t">
+  <div class="modal-head">
+    <h2 id="m-legal-t">Mentions légales / Impressum</h2>
+    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <div class="only-ar">
+      <h3>الجهة المسؤولة عن الموقع</h3>
+      <p>[الاسم الكامل أو اسم الشركة]<br>[الشكل القانوني]<br>[العنوان الكامل]</p>
+      <h3>التسجيل</h3>
+      <p>[رقم السجل التجاري] · [ICE] · [IF]</p>
+      <h3>التواصل</h3>
+      <p>البريد: <span class="ltr">info@sprachweg.ma</span><br>الهاتف: [رقم الهاتف]</p>
+      <h3>المسؤول عن المحتوى</h3>
+      <p>[الاسم]</p>
+      <h3>الاستضافة</h3>
+      <p>[اسم وعنوان شركة الاستضافة]</p>
+    </div>
+    <div class="only-fr">
+      <h3>Éditeur du site</h3>
+      <p>[Nom complet ou raison sociale]<br>[Forme juridique]<br>[Adresse complète]</p>
+      <h3>Immatriculation</h3>
+      <p>[RC] · [ICE] · [IF]</p>
+      <h3>Contact</h3>
+      <p>E-mail : info@sprachweg.ma<br>Téléphone : [numéro]</p>
+      <h3>Responsable de la publication</h3>
+      <p>[Nom]</p>
+      <h3>Hébergeur</h3>
+      <p>[Nom et adresse de l'hébergeur]</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-privacy" aria-labelledby="m-privacy-t">
+  <div class="modal-head">
+    <h2 id="m-privacy-t" data-fr="Politique de confidentialité">سياسة الخصوصية</h2>
+    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <div class="only-ar">
+      <h3>البيانات التي نجمعها</h3>
+      <p>عند ملء استمارة التسجيل: الاسم، رقم الواتساب، البريد الإلكتروني (اختياري)، المدينة، المستوى، العرض المختار، الوقت المناسب، والرسالة.</p>
+      <h3>لماذا نستعملها</h3>
+      <p>فقط للتواصل معك بخصوص التسجيل والحصة التجريبية.</p>
+      <h3>كيف تُرسل</h3>
+      <p>تُرسل بيانات الاستمارة إلى بريدنا عبر خدمة Web3Forms. [أضف المزيد إن لزم]</p>
+      <h3>ملفات تعريف الارتباط والتتبّع</h3>
+      <p>هذا الموقع لا يستعمل cookies ولا أدوات تتبّع.</p>
+      <h3>مدة الاحتفاظ</h3>
+      <p>[مدة الاحتفاظ بالبيانات]</p>
+      <h3>حقوقك</h3>
+      <p>[حقوق الاطلاع والتصحيح والحذف، وطريقة ممارستها — مثلًا وفق القانون 09-08] — راسلنا على <span class="ltr">info@sprachweg.ma</span>.</p>
+    </div>
+    <div class="only-fr">
+      <h3>Données collectées</h3>
+      <p>Via le formulaire : nom, numéro WhatsApp, e-mail (facultatif), ville, niveau, offre choisie, horaire préféré et message.</p>
+      <h3>Finalité</h3>
+      <p>Uniquement pour vous contacter au sujet de votre inscription et du cours d'essai.</p>
+      <h3>Transmission</h3>
+      <p>Les données du formulaire nous sont envoyées par e-mail via le service Web3Forms. [Compléter si nécessaire]</p>
+      <h3>Cookies et suivi</h3>
+      <p>Ce site n'utilise ni cookies ni outils de suivi.</p>
+      <h3>Durée de conservation</h3>
+      <p>[Durée de conservation]</p>
+      <h3>Vos droits</h3>
+      <p>[Droits d'accès, de rectification et de suppression, et comment les exercer — p. ex. selon la loi 09-08] — écrivez-nous à info@sprachweg.ma.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-terms" aria-labelledby="m-terms-t">
+  <div class="modal-head">
+    <h2 id="m-terms-t" data-fr="Conditions d'inscription et de remboursement">شروط التسجيل والاسترجاع</h2>
+    <button class="modal-close" type="button" data-close aria-label="إغلاق" data-fr-aria="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <div class="only-ar">
+      <h3>التسجيل</h3>
+      <p>[شروط التسجيل وتأكيد المقعد في الفوج]</p>
+      <h3>الدفع</h3>
+      <p>عبر رابط دفع آمن بالبطاقة البنكية، باليورو أو ما يعادله. [مواعيد الدفع]</p>
+      <h3>الحضور والغياب</h3>
+      <p>الحصص مباشرة ولا يتم تسجيلها. [ما يحدث عند الغياب]</p>
+      <h3>الاسترجاع</h3>
+      <p>[سياسة الاسترجاع]</p>
+      <h3>الإلغاء أو التوقف</h3>
+      <p>[شروط الإلغاء]</p>
+    </div>
+    <div class="only-fr">
+      <h3>Inscription</h3>
+      <p>[Conditions d'inscription et de confirmation de la place]</p>
+      <h3>Paiement</h3>
+      <p>Par lien de paiement sécurisé, par carte bancaire, en euros ou l'équivalent. [Échéances]</p>
+      <h3>Présence et absences</h3>
+      <p>Les cours sont en direct et ne sont pas enregistrés. [En cas d'absence]</p>
+      <h3>Remboursement</h3>
+      <p>[Politique de remboursement]</p>
+      <h3>Annulation</h3>
+      <p>[Conditions d'annulation]</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- زر واتساب العائم (يختفي إن كان WHATSAPP_NUMBER فارغًا) -->
+<a class="wa-float js-wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>
+  <svg aria-hidden="true"><use href="#wa"/></svg>
+</a>
+
+<script>
+/* =====================================================================
+   الإعدادات — عدّل هنا فقط
+   ===================================================================== */
+const WEB3FORMS_ACCESS_KEY = "1a53ea16-ea78-4cbb-8004-2a74875cccf5";   // مفتاح Web3Forms — الطلبات تصل إلى info@sprachweg.ma
+const WHATSAPP_NUMBER      = "491784331456";     // +49 178 4331456 — اتركه فارغًا لإخفاء أزرار واتساب
+const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية الفوج الأول (بتوقيت Africa/Casablanca)
+/* ===================================================================== */
+
+(function () {
+  "use strict";
+
+  var html = document.documentElement;
+  var lang = "ar";
+
+  /* ---------- نصوص ديناميكية ---------- */
+  var I18N = {
+    ar: {
+      title: "Sprachweg – تعلّم الألمانية مع أساتذة ألمان",
+      desc: "تعلّم اللغة الألمانية أونلاين مع أساتذة ألمان في مجموعات صغيرة، من A1 إلى B1، مع تحضير لامتحانات Goethe وtelc. احجز حصتك التجريبية المجانية.",
+      waText: "السلام، بغيت نعرف أكثر على Sprachweg",
+      sending: "جارٍ الإرسال...",
+      send: "إرسال",
+      nav: "القائمة الرئيسية",
+      err: {
+        name: "المرجو كتابة اسمك الكامل.",
+        wa: "المرجو إدخال رقم واتساب مغربي صحيح، مثال: ‎+212 6XX XX XX XX",
+        waEmpty: "رقم الواتساب ضروري لنتواصل معك.",
+        email: "البريد الإلكتروني غير صحيح، تحقّق منه أو اتركه فارغًا.",
+        city: "المرجو كتابة مدينتك.",
+        level: "المرجو اختيار مستواك الحالي.",
+        offer: "المرجو اختيار عرض.",
+        time: "المرجو اختيار الوقت المناسب لك.",
+        consent: "يجب الموافقة على التواصل معك لإرسال الطلب."
+      }
+    },
+    fr: {
+      title: "Sprachweg – Apprenez l'allemand avec des professeurs allemands",
+      desc: "Cours d'allemand en ligne en direct avec des professeurs allemands, en petits groupes, de A1 à B1, avec préparation Goethe et telc. Réservez votre cours d'essai gratuit.",
+      waText: "Bonjour, je voudrais en savoir plus sur Sprachweg",
+      sending: "Envoi en cours...",
+      send: "Envoyer",
+      nav: "Menu principal",
+      err: {
+        name: "Veuillez indiquer votre nom complet.",
+        wa: "Veuillez saisir un numéro WhatsApp marocain valide, ex. +212 6XX XX XX XX",
+        waEmpty: "Le numéro WhatsApp est nécessaire pour vous contacter.",
+        email: "Adresse e-mail invalide : vérifiez-la ou laissez le champ vide.",
+        city: "Veuillez indiquer votre ville.",
+        level: "Veuillez choisir votre niveau actuel.",
+        offer: "Veuillez choisir une offre.",
+        time: "Veuillez choisir un horaire.",
+        consent: "Votre accord est nécessaire pour envoyer la demande."
+      }
+    }
+  };
+  function t(key) { return I18N[lang][key]; }
+
+  /* ---------- واتساب ---------- */
+  var waDigits = String(WHATSAPP_NUMBER).replace(/\D/g, "");
+  var hasWa = waDigits.length >= 9;
+  function updateWa() {
+    var url = "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(t("waText"));
+    document.querySelectorAll(".js-wa").forEach(function (a) {
+      if (hasWa) { a.href = url; a.hidden = false; } else { a.hidden = true; }
+    });
+    document.querySelectorAll(".js-wa-item").forEach(function (li) { li.hidden = !hasWa; });
+  }
+
+  /* ---------- تبديل اللغة ---------- */
+  var items = document.querySelectorAll("[data-fr]");
+  var arias = document.querySelectorAll("[data-fr-aria]");
+  items.forEach(function (el) { el.dataset.ar = el.innerHTML; });
+  arias.forEach(function (el) { el.dataset.arAria = el.getAttribute("aria-label") || ""; });
+  var alts = document.querySelectorAll("[data-fr-alt]");
+  alts.forEach(function (el) { el.dataset.arAlt = el.getAttribute("alt") || ""; });
+  var langBtn = document.getElementById("langBtn");
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  function setLang(next) {
+    lang = next;
+    var fr = lang === "fr";
+    html.lang = fr ? "fr" : "ar";
+    html.dir = fr ? "ltr" : "rtl";
+    items.forEach(function (el) { el.innerHTML = fr ? el.dataset.fr : el.dataset.ar; });
+    arias.forEach(function (el) { el.setAttribute("aria-label", fr ? el.dataset.frAria : el.dataset.arAria); });
+    alts.forEach(function (el) { el.setAttribute("alt", fr ? el.dataset.frAlt : el.dataset.arAlt); });
+    langBtn.textContent = fr ? "عربي" : "FR";
+    langBtn.setAttribute("lang", fr ? "ar" : "fr");
+    langBtn.setAttribute("aria-label", fr ? "التبديل إلى العربية" : "Passer en français");
+    document.getElementById("nav").setAttribute("aria-label", t("nav"));
+    document.title = t("title");
+    metaDesc.setAttribute("content", t("desc"));
+    updateWa();
+    refreshErrors();
+  }
+  langBtn.addEventListener("click", function () { setLang(lang === "fr" ? "ar" : "fr"); });
+
+  /* ---------- قائمة الهاتف ---------- */
+  var nav = document.getElementById("nav");
+  var menuBtn = document.getElementById("menuBtn");
+  menuBtn.addEventListener("click", function () {
+    menuBtn.setAttribute("aria-expanded", nav.classList.toggle("is-open"));
+  });
+  nav.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); });
+  });
+
+  /* ---------- هدية الفوج الأول: تختفي بعد GIFT_LAST_DAY 23:59 بتوقيت الدار البيضاء ---------- */
+  (function () {
+    var today;
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      today = p.year + "-" + p.month + "-" + p.day;
+    } catch (e) {               // احتياط: المغرب = UTC+1 في يناير
+      today = new Date(Date.now() + 3600000).toISOString().slice(0, 10);
+    }
+    if (today > GIFT_LAST_DAY) document.getElementById("giftBanner").hidden = true;
+  })();
+
+  /* ---------- أزرار "اختر هذا العرض" تختار العرض في الاستمارة ---------- */
+  var offerSel = document.getElementById("f-offer");
+  document.querySelectorAll("[data-offer]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      offerSel.value = b.dataset.offer;
+      setError(offerSel, null);
+    });
+  });
+
+  /* ---------- النوافذ القانونية ---------- */
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = document.getElementById(b.dataset.open);
+      if (d && typeof d.showModal === "function") d.showModal();
+    });
+  });
+  document.querySelectorAll("dialog.modal").forEach(function (d) {
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });   // النقر خارج النافذة
+    d.querySelectorAll("[data-close]").forEach(function (c) { c.addEventListener("click", function () { d.close(); }); });
+  });
+
+  /* ---------- الاستمارة ---------- */
+  var form = document.getElementById("regForm");
+  var f = {
+    name: document.getElementById("f-name"),
+    wa: document.getElementById("f-wa"),
+    email: document.getElementById("f-email"),
+    city: document.getElementById("f-city"),
+    level: document.getElementById("f-level"),
+    offer: offerSel,
+    time: document.getElementById("f-time"),
+    msg: document.getElementById("f-msg"),
+    consent: document.getElementById("f-consent")
+  };
+  var errBox = { name: "e-name", wa: "e-wa", email: "e-email", city: "e-city", level: "e-level", offer: "e-offer", time: "e-time", consent: "e-consent" };
+  var submitBtn = document.getElementById("submitBtn");
+  var submitLabel = document.getElementById("submitLabel");
+  var formError = document.getElementById("formError");
+  var formSuccess = document.getElementById("formSuccess");
+
+  function fieldKey(el) { for (var k in f) if (f[k] === el) return k; }
+  function setError(el, errKey) {
+    var k = fieldKey(el), box = document.getElementById(errBox[k]);
+    el.dataset.err = errKey || "";
+    if (errKey) { el.setAttribute("aria-invalid", "true"); box.textContent = I18N[lang].err[errKey]; }
+    else { el.removeAttribute("aria-invalid"); if (box) box.textContent = ""; }
+  }
+  function refreshErrors() {
+    Object.keys(errBox).forEach(function (k) {
+      var el = f[k];
+      if (el.dataset.err) document.getElementById(errBox[k]).textContent = I18N[lang].err[el.dataset.err];
+    });
+    if (!submitBtn.disabled) submitLabel.textContent = t("send");
+  }
+
+  // رقم مغربي: +212 / 00212 / 0 ثم 6 أو 7 ثم 8 أرقام
+  function normalizePhone(v) { return v.replace(/[\s.\-()]/g, ""); }
+  function isMoroccanMobile(v) { return /^(?:\+212|00212|0)[67]\d{8}$/.test(normalizePhone(v)); }
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  function validate() {
+    var first = null;
+    function check(el, errKey) { setError(el, errKey); if (errKey && !first) first = el; }
+    check(f.name, f.name.value.trim().length < 3 ? "name" : null);
+    var wa = f.wa.value.trim();
+    check(f.wa, !wa ? "waEmpty" : (isMoroccanMobile(wa) ? null : "wa"));
+    var em = f.email.value.trim();
+    check(f.email, em && !isEmail(em) ? "email" : null);
+    check(f.city, f.city.value.trim().length < 2 ? "city" : null);
+    check(f.level, !f.level.value ? "level" : null);
+    check(f.offer, !f.offer.value ? "offer" : null);
+    check(f.time, !f.time.value ? "time" : null);
+    check(f.consent, !f.consent.checked ? "consent" : null);
+    if (first) first.focus();
+    return !first;
+  }
+
+  // إزالة رسالة الخطأ عند التصحيح
+  Object.keys(errBox).forEach(function (k) {
+    f[k].addEventListener(f[k].tagName === "INPUT" && f[k].type !== "checkbox" ? "input" : "change", function () {
+      if (f[k].dataset.err) setError(f[k], null);
+    });
+  });
+
+  function arLabel(sel) {            // نص الخيار بالعربية دائمًا داخل البريد
+    var o = sel.options[sel.selectedIndex];
+    return (o.dataset.ar || o.textContent).trim();
+  }
+
+  function showSuccess() {
+    form.hidden = true;
+    formSuccess.hidden = false;
+    formSuccess.focus();
+  }
+  function setSending(on) {
+    submitBtn.disabled = on;
+    submitLabel.textContent = on ? t("sending") : t("send");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    formError.hidden = true;
+    if (!validate()) return;
+
+    // روبوت ملأ حقل الفخ: نتظاهر بالنجاح دون إرسال
+    if (document.getElementById("botcheck").checked) { showSuccess(); return; }
+
+    var payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: "تسجيل جديد – Sprachweg",
+      from_name: "Sprachweg Website",
+      botcheck: false,
+      "الاسم الكامل": f.name.value.trim(),
+      "رقم الواتساب": normalizePhone(f.wa.value.trim()),
+      "المدينة": f.city.value.trim(),
+      "المستوى الحالي": arLabel(f.level),
+      "العرض المختار": arLabel(f.offer),
+      "الوقت المناسب": arLabel(f.time),
+      "الرسالة": f.msg.value.trim() || "—",
+      "الموافقة على التواصل": "نعم",
+      "لغة الموقع": lang === "fr" ? "Français" : "العربية"
+    };
+    var em = f.email.value.trim();
+    if (em) payload.email = em;   // Web3Forms يستعمله كعنوان للرد
+
+    // مفتاح Web3Forms غير مضبوط بعد → لا يمكن الإرسال
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "PASTE_KEY_HERE") {
+      console.warn("Sprachweg: WEB3FORMS_ACCESS_KEY غير مضبوط، الاستمارة لا تُرسَل.");
+      formError.hidden = false;
+      return;
+    }
+
+    setSending(true);
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+      .then(function (data) {
+        setSending(false);
+        if (data && data.success) { form.reset(); showSuccess(); }
+        else { formError.hidden = false; }
+      })
+      .catch(function () { setSending(false); formError.hidden = false; });
+  });
+
+  /* ---------- ظهور تدريجي عند التمرير ---------- */
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* إن فشل تحميل الصورة قبل تشغيل هذا الكود */
+  document.querySelectorAll(".photo-frame img").forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) img.parentNode.classList.add("is-broken");
+  });
+
+  /* ---------- البداية ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+  updateWa();
+  // رابط مباشر بالفرنسية: sprachweg.ma/?lang=fr
+  if (/[?&]lang=fr\b/.test(location.search)) setLang("fr");
+})();
+</script>
+</body>
+</html>
