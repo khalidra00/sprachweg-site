@@ -571,6 +571,34 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
   .wa-float { bottom: 28px; left: 28px; }
 }
+
+/* ---------- منصة التعلم ---------- */
+.pf-badge { display: inline-block; background: var(--black); color: var(--white); font-weight: 700; font-size: .85rem; padding: 4px 14px; border-radius: 999px; margin-bottom: 14px; }
+.pf-grid { display: grid; gap: 32px; align-items: start; margin-bottom: 32px; }
+.pf-list { display: grid; gap: 14px; }
+.pf-card { background: var(--white); }
+.pf-phone { justify-self: center; width: 270px; border: 10px solid var(--black); border-radius: 36px; background: var(--white); box-shadow: 0 18px 40px rgba(0,0,0,.12); overflow: hidden; }
+.pf-screen { padding: 16px 14px 20px; font-family: var(--font-fr); font-size: .85rem; text-align: left; }
+.pf-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
+.pf-top b { color: var(--red); }
+.pf-pill { background: var(--black); color: var(--white); font-size: .7rem; padding: 2px 8px; border-radius: 999px; }
+.pf-meta { color: var(--gray); font-size: .75rem; }
+.pf-q { font-weight: 700; font-size: 1.15rem; margin: 2px 0 10px; }
+.pf-audio { display: flex; align-items: center; gap: 10px; background: var(--beige); border-radius: 999px; padding: 6px 12px 6px 6px; margin-bottom: 10px; }
+.pf-play { width: 26px; height: 26px; border-radius: 50%; background: var(--red); position: relative; flex: none; }
+.pf-play::after { content: ""; position: absolute; left: 10px; top: 7px; border-left: 9px solid var(--white); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.pf-wave { flex: 1; height: 14px; background: repeating-linear-gradient(90deg, var(--black) 0 2px, transparent 2px 6px); opacity: .35; border-radius: 2px; }
+.pf-dj { font-family: var(--font-ar); background: var(--gold-soft); border-inline-start: 3px solid var(--gold); border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; text-align: right; }
+.pf-opt { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; position: relative; }
+.pf-ok { border-color: #1a7f37; background: #e9f6ec; font-weight: 600; }
+.pf-ok i { position: absolute; right: 12px; top: 50%; width: 6px; height: 11px; border: solid #1a7f37; border-width: 0 2.5px 2.5px 0; transform: translateY(-65%) rotate(45deg); }
+.pf-fb { color: #1a7f37; font-weight: 700; margin-top: 4px; }
+.pf-banner { margin-top: 8px; }
+@media (min-width: 960px) {
+  .pf-grid { grid-template-columns: 300px 1fr; gap: 48px; }
+  .pf-phone { position: sticky; top: calc(var(--header-h) + 24px); }
+  .pf-list { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 
@@ -609,6 +637,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
     <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
       <a href="#why" data-fr="Pourquoi nous" data-de="Vorteile">لماذا نحن</a>
       <a href="#method" data-fr="Notre méthode" data-de="Methode">طريقتنا</a>
+      <a href="#platform" data-fr="Plateforme" data-de="Lernplattform">المنصة</a>
       <a href="#program" data-fr="Programme" data-de="Programm">البرنامج</a>
       <a href="#story" data-fr="Mon histoire" data-de="Geschichte">قصتي</a>
       <a href="#offers" data-fr="Nos offres" data-de="Angebote">العروض</a>
@@ -799,6 +828,89 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
     <!-- 6) زر الحجز -->
     <div class="m-cta reveal">
       <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Essaie toi-même : réserve ton cours d'essai gratuit" data-de="Probier es selbst: Buche deine kostenlose Probestunde">جرّب بنفسك: احجز حصتك التجريبية المجانية</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     منصة التعلم (lernen.sprachweg.ma)
+     ========================================================= -->
+<section class="section section--beige" id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="pf-badge" data-fr="Réservée aux élèves de Sprachweg" data-de="Nur für Sprachweg-Teilnehmende">حصريًا لطلبة Sprachweg</span>
+      <h2 data-fr="Le cours se termine, l'apprentissage continue" data-de="Die Stunde endet, das Lernen geht weiter">الحصة تسالي، والتعلّم ما كيوقفش</h2>
+      <p data-fr="Après chaque cours, tes devoirs t'attendent sur ta plateforme d'apprentissage Sprachweg : des exercices pratiques qui complètent exactement ce que tu as vu en classe, conçus spécialement pour nos élèves marocains, avec de l'aide en darija dès que tu en as besoin." data-de="Nach jeder Stunde warten deine Hausaufgaben auf deiner Sprachweg-Lernplattform: praktische Übungen, die genau das ergänzen, was du im Unterricht gelernt hast – speziell für unsere Teilnehmenden aus Marokko gemacht, mit Hilfe auf Darija, wann immer du sie brauchst.">من بعد كل حصة، كيتسناك الواجب ديالك فمنصة التعلم ديال Sprachweg: تمارين تطبيقية كتكمّل بالضبط داكشي اللي شفتي فالقسم، مصممة خصيصًا لطلبتنا المغاربة، ومعاها دعم بالدارجة ملي تحتاجو.</p>
+    </div>
+
+    <div class="pf-grid">
+      <div class="pf-phone reveal" aria-hidden="true">
+        <div class="pf-screen" dir="ltr">
+          <div class="pf-top"><span class="latin">Sprach<b>weg</b></span><span class="pf-pill">Lernen</span></div>
+          <div class="pf-meta">Teil 3 · Frage 2 / 6</div>
+          <div class="pf-q">Wie heißt du?</div>
+          <div class="pf-audio"><span class="pf-play"></span><span class="pf-wave"></span></div>
+          <div class="pf-dj" dir="rtl">كيسولوك على سميتك. ختار الجواب الصحيح.</div>
+          <div class="pf-opt">Ich komme aus Marokko.</div>
+          <div class="pf-opt pf-ok">Ich heiße Sara. <i></i></div>
+          <div class="pf-opt">Ich wohne in Rabat.</div>
+          <div class="pf-fb">Richtig!</div>
+        </div>
+      </div>
+
+      <div class="pf-list">
+      <div class="m-benefit pf-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path class="hl" d="M8 9h8M8 13h5"/></svg></span>
+        <div>
+          <h4 data-fr="Construite sur ton cours" data-de="Passend zu deiner Stunde">مبنية على حصتك</h4>
+          <p data-fr="Chaque devoir reprend directement le cours que tu as fait avec ton professeur : mêmes mots, mêmes phrases, mêmes situations. Tout se fixe avant le cours suivant." data-de="Jede Hausaufgabe baut direkt auf deiner Stunde auf: dieselben Wörter, dieselben Sätze, dieselben Situationen. So sitzt alles vor der nächsten Stunde.">كل واجب مرتبط مباشرة بالدرس اللي درتيه مع أستاذك. نفس الكلمات، نفس الجمل، نفس المواقف، باش ترسخ فراسك قبل الحصة الجاية.</p>
+        </div>
+      </div>
+      <div class="m-benefit pf-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path class="hl" d="M8 10h8"/></svg></span>
+        <div>
+          <h4 data-fr="Aide en darija à chaque question" data-de="Hilfe auf Darija bei jeder Frage">شرح بالدارجة فكل سؤال</h4>
+          <p data-fr="Tu ne comprends pas la consigne ? Un clic et la traduction en darija s'affiche. Elle reste facultative : tu continues à penser en allemand, sans jamais être seul." data-de="Du verstehst die Aufgabe nicht? Ein Klick, und die Übersetzung auf Darija erscheint. Sie bleibt freiwillig: Du denkst weiter auf Deutsch und bist trotzdem nie allein.">ما فهمتيش شنو مطلوب منك؟ ضغطة وحدة وتبان ليك الترجمة بالدارجة. وهي اختيارية، باش تبقى ديما كتفكر بالألمانية وما تبقاش بوحدك.</p>
+        </div>
+      </div>
+      <div class="m-benefit pf-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="hl" d="M15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg></span>
+        <div>
+          <h4 data-fr="Tu entends le vrai allemand" data-de="Du hörst echtes Deutsch">تسمع الألمانية الصحيحة</h4>
+          <p data-fr="Des enregistrements audio à la prononciation allemande claire et des vidéos de la vie quotidienne, avec des exercices juste en dessous. Tu réécoutes autant que tu veux." data-de="Audioaufnahmen mit klarer deutscher Aussprache und Videos aus dem Alltag, mit Übungen direkt darunter. Du hörst so oft, wie du willst.">تسجيلات صوتية بنطق ألماني واضح وفيديوهات من الحياة اليومية، مع تمارين تحتها. تعاود تسمع قد ما بغيتي.</p>
+        </div>
+      </div>
+      <div class="m-benefit pf-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path class="hl" d="M9 21h6"/></svg></span>
+        <div>
+          <h4 data-fr="Tu parles et tu t'enregistres" data-de="Du sprichst und nimmst dich auf">تتكلم وتسجل صوتك</h4>
+          <p data-fr="Tu réponds à voix haute depuis ton téléphone, tu t'écoutes, et ton professeur écoute ton enregistrement. Tu prends l'habitude de parler allemand dès la première semaine." data-de="Du antwortest laut mit deinem Handy, hörst dich selbst, und deine Lehrkraft hört deine Aufnahme. So gewöhnst du dich von der ersten Woche an ans Sprechen.">تجاوب بصوتك من التليفون، تسمع راسك، وأستاذك كيسمع التسجيل ديالك. هكا كتولّف تهضر بالألمانية من الأسبوع الأول.</p>
+        </div>
+      </div>
+      <div class="m-benefit pf-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path class="hl" d="M13 7l4 4"/></svg></span>
+        <div>
+          <h4 data-fr="Tu écris, c'est corrigé tout de suite" data-de="Du schreibst und bekommst sofort eine Korrektur">تكتب وتتصحح فالحين</h4>
+          <p data-fr="Tu écris un petit texte sur toi et tu reçois une correction immédiate : chaque erreur est expliquée en allemand et en darija, avec ton texte corrigé sous tes yeux." data-de="Du schreibst einen kurzen Text über dich und bekommst sofort eine Korrektur: Jeder Fehler wird auf Deutsch und auf Darija erklärt, dein korrigierter Text steht direkt vor dir.">تكتب نص قصير على راسك، وتوصلك تصحيح فالحين: كل غلطة مشروحة بالألمانية وبالدارجة، والنص ديالك مصحح قدامك.</p>
+        </div>
+      </div>
+      <div class="m-benefit pf-card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/><path class="hl" d="M4 20h16"/></svg></span>
+        <div>
+          <h4 data-fr="Ton résultat tout de suite" data-de="Dein Ergebnis sofort">النتيجة ديالك مباشرة</h4>
+          <p data-fr="Tu sais tout de suite ce qui est juste, ce qui est faux, et pourquoi. Tu peux refaire l'exercice jusqu'à le maîtriser, et ton professeur suit tes progrès." data-de="Du siehst sofort, was richtig und was falsch ist – und warum. Du kannst jede Übung wiederholen, bis sie sitzt, und deine Lehrkraft sieht deinen Fortschritt.">كتعرف فالحين شنو صحيح وشنو غلط، وعلاش. وتقدر تعاود التمرين حتى تتقنو، وأستاذك كيتابع التقدم ديالك.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="m-banner pf-banner reveal">
+      <p data-fr="Sans application à installer : <mark>depuis ton téléphone</mark>, quand tu veux." data-de="Keine App nötig: <mark>direkt am Handy</mark>, wann du willst.">بلا تطبيق، بلا تعقيد: <mark>من التليفون ديالك</mark>، فالوقت اللي بغيتي.</p>
+      <p data-fr="En cours avec ton professeur allemand, entre les cours avec <mark>ta plateforme</mark>." data-de="Im Unterricht mit deiner deutschen Lehrkraft, zwischen den Stunden mit <mark>deiner Plattform</mark>.">فالحصة مع أستاذك الألماني، وبين الحصص مع <mark>المنصة ديالك</mark>.</p>
+    </div>
+
+    <div class="m-cta reveal">
+      <a href="#register" class="btn btn--primary" data-offer="trial" data-fr="Rejoins-nous : réserve ton cours d'essai gratuit" data-de="Sei dabei: Buche deine kostenlose Probestunde">انضم لينا: احجز حصتك التجريبية المجانية</a>
     </div>
   </div>
 </section>
@@ -1106,10 +1218,6 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <details>
         <summary><span data-fr="Les cours sont-ils enregistrés ?" data-de="Werden die Stunden aufgezeichnet?">هل تسجّلون الحصص؟</span><span class="plus" aria-hidden="true"></span></summary>
         <div class="answer" data-fr="Non, les cours sont uniquement en direct : la présence est donc importante." data-de="Nein, der Unterricht findet nur live statt – deshalb ist die Teilnahme wichtig.">لا، الحصص مباشرة فقط، لذلك الحضور مهم.</div>
-      </details>
-      <details>
-        <summary><span data-fr="Comment payer ?" data-de="Wie bezahle ich?">كيف أدفع؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="Uniquement en dirhams marocains (MAD)." data-de="Nur in marokkanischen Dirham (MAD).">بالدرهم المغربي فقط.</div>
       </details>
       <details>
         <summary><span data-fr="Le cours d'essai est-il gratuit ?" data-de="Ist die Probestunde kostenlos?">هل الحصة التجريبية مجانية؟</span><span class="plus" aria-hidden="true"></span></summary>
