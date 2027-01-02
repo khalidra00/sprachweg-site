@@ -9,11 +9,10 @@
   2) WHATSAPP_NUMBER       → مضبوط: 491784331456 (+49 178 4331456) — للتواصل والأسئلة فقط.
   3) النصوص القانونية      → النوافذ الثلاث (Impressum، الخصوصية، شروط التسجيل)
      قبل نهاية <body>: استبدل كل ما بين [ ].
-  4) og:image              → في <head>: صورة 1200×630 بكسل لمشاركة الرابط.
+  4) og:image              → مضبوط: og-image.jpg (1200×630).
   5) khalid.jpg            → صورة خالد لقسم "قصتي مع ألمانيا"، بجانب index.html
      (نسبة 4:5، مثلًا 800×1000). إن غابت يظهر الحرف "خ" مكانها.
   6) نصوص أخرى بين [ ]     → جواب "هل يمكن استرجاع المال؟".
-  7) موعد هدية الفوج الأول → الثابت GIFT_LAST_DAY في أعلى <script>.
   =====================================================================
 -->
 <html lang="ar" dir="rtl">
@@ -31,13 +30,15 @@
 <meta property="og:url" content="https://sprachweg.ma/">
 <meta property="og:title" content="Sprachweg – تعلّم الألمانية مع أساتذة ألمان">
 <meta property="og:description" content="دروس ألمانية مباشرة أونلاين مع أساتذة ألمان، من A1 إلى B1. حصة تجريبية مجانية.">
-<meta property="og:image" content="https://sprachweg.ma/[og-image.jpg]"><!-- [ضع رابط صورة 1200×630] -->
+<meta property="og:image" content="https://sprachweg.ma/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_MA">
 <meta property="og:locale:alternate" content="fr_MA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sprachweg – تعلّم الألمانية مع أساتذة ألمان">
 <meta name="twitter:description" content="دروس ألمانية مباشرة أونلاين مع أساتذة ألمان، من A1 إلى B1. حصة تجريبية مجانية.">
-<meta name="twitter:image" content="https://sprachweg.ma/[og-image.jpg]">
+<meta name="twitter:image" content="https://sprachweg.ma/og-image.jpg">
 
 <!-- أيقونة المتصفح: اللوجو نفسه -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -615,6 +616,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <a href="#offers" data-fr="Nos offres" data-de="Angebote">العروض</a>
       <a href="#how" data-fr="Comment ça marche" data-de="Ablauf">كيف نشتغل</a>
       <a href="#faq" data-fr="FAQ" data-de="FAQ">الأسئلة الشائعة</a>
+      <a href="https://lernen.sprachweg.ma/" data-fr="Espace élèves" data-de="Lernbereich">دخول الطلبة</a>
       <a href="#register" class="btn btn--primary" data-fr="Cours d'essai gratuit" data-de="Gratis-Probestunde">احجز حصة مجانية</a>
     </nav>
 
@@ -897,11 +899,11 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h2 data-fr="Nos offres" data-de="Unsere Angebote">عروضنا</h2>
     </div>
 
-    <!-- هدية الفوج الأول — تختفي تلقائيًا بعد GIFT_LAST_DAY (انظر أعلى <script>) -->
+    <!-- هدية الفوج الأول (بدون تاريخ انتهاء) -->
     <div class="gift" id="giftBanner">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3.5 6.5 8 12 8zM12 8s1.5-5 4-4.5S17.5 8 12 8z"/></svg>
-      <p data-fr="<strong>Cadeau pour la 1<sup>re</sup> promotion :</strong> le prix inclut la préparation du dossier de candidature (<span class='latin'>Bewerbung</span>) et la préparation à l'entretien (<span class='latin'>Gespräch</span>) — pour toute inscription avant le 15 janvier 2027." data-de="<strong>Geschenk für den 1. Jahrgang:</strong> Im Preis enthalten sind die Vorbereitung deiner Bewerbung und die Vorbereitung auf das Vorstellungsgespräch – bei Anmeldung bis zum 15. Januar 2027.">
-        <strong>هدية الفوج الأول:</strong> السعر يشمل تحضير ملف <span class="latin">Bewerbung</span> + التحضير لمقابلة <span class="latin">Gespräch</span> — للتسجيل قبل 15 يناير 2027.
+      <p data-fr="<strong>Cadeau pour la 1<sup>re</sup> promotion :</strong> le prix inclut la préparation du dossier de candidature (<span class='latin'>Bewerbung</span>) et la préparation à l'entretien (<span class='latin'>Gespräch</span>)." data-de="<strong>Geschenk für den 1. Jahrgang:</strong> Im Preis enthalten sind die Vorbereitung deiner Bewerbung und die Vorbereitung auf das Vorstellungsgespräch.">
+        <strong>هدية الفوج الأول:</strong> السعر يشمل تحضير ملف <span class="latin">Bewerbung</span> + التحضير لمقابلة <span class="latin">Gespräch</span>.
       </p>
     </div>
 
@@ -1109,7 +1111,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       </details>
       <details>
         <summary><span data-fr="Comment payer ?" data-de="Wie bezahle ich?">كيف أدفع؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="Par un lien de paiement sécurisé, par carte bancaire, en euros ou l'équivalent." data-de="Über einen sicheren Zahlungslink, per Bankkarte, in Euro oder dem Gegenwert.">عبر رابط دفع آمن بالبطاقة البنكية، باليورو أو ما يعادله.</div>
+        <div class="answer" data-fr="Uniquement en dirhams marocains (MAD)." data-de="Nur in marokkanischen Dirham (MAD).">بالدرهم المغربي فقط.</div>
       </details>
       <details>
         <summary><span data-fr="Le cours d'essai est-il gratuit ?" data-de="Ist die Probestunde kostenlos?">هل الحصة التجريبية مجانية؟</span><span class="plus" aria-hidden="true"></span></summary>
@@ -1121,7 +1123,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       </details>
       <details>
         <summary><span data-fr="Puis-je être remboursé ?" data-de="Kann ich mein Geld zurückbekommen?">هل يمكن استرجاع المال؟</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="answer" data-fr="[Politique de remboursement]" data-de="[Erstattungsbedingungen]">[سياسة الاسترجاع]</div>
+        <div class="answer" data-fr="Oui, tant que vous n'avez assisté à aucun cours : nous vous remboursons intégralement, quelle que soit l'offre. Après le premier cours de la formation, le remboursement n'est plus possible. Le cours d'essai gratuit n'est pas compté." data-de="Ja, solange du noch an keiner Stunde teilgenommen hast: Wir erstatten dir den vollen Betrag, egal welches Angebot. Nach der ersten Stunde des Kurses ist keine Erstattung mehr möglich. Die kostenlose Probestunde zählt nicht mit.">نعم، ما دمت لم تحضر أي حصة بعد، نردّ لك المبلغ كاملًا، أيًّا كان العرض. بعد حضورك الحصة الأولى من الدورة، لا يعود الاسترجاع ممكنًا. الحصة التجريبية المجانية لا تُحتسب.</div>
       </details>
     </div>
   </div>
@@ -1163,6 +1165,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <div>
         <h4 data-fr="Informations" data-de="Informationen">معلومات</h4>
         <ul class="footer-list">
+          <li><a href="https://lernen.sprachweg.ma/" data-fr="Espace élèves (lernen.sprachweg.ma)" data-de="Lernbereich (lernen.sprachweg.ma)">دخول الطلبة (<span class="ltr">lernen.sprachweg.ma</span>)</a></li>
           <li><button type="button" data-open="m-legal">Mentions légales / Impressum</button></li>
           <li><button type="button" data-open="m-privacy" data-fr="Politique de confidentialité" data-de="Datenschutzerklärung">سياسة الخصوصية</button></li>
           <li><button type="button" data-open="m-terms" data-fr="Conditions d'inscription et de remboursement" data-de="Anmelde- und Erstattungsbedingungen">شروط التسجيل والاسترجاع</button></li>
@@ -1188,11 +1191,11 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>التسجيل</h3>
       <p>[رقم السجل التجاري] · [ICE] · [IF]</p>
       <h3>التواصل</h3>
-      <p>البريد: <span class="ltr">info@sprachweg.ma</span><br>الهاتف: [رقم الهاتف]</p>
+      <p>البريد: <span class="ltr">info@sprachweg.ma</span><br>الهاتف: <span class="ltr">+49 178 4331456</span></p>
       <h3>المسؤول عن المحتوى</h3>
-      <p>[الاسم]</p>
+      <p>خالد</p>
       <h3>الاستضافة</h3>
-      <p>[اسم وعنوان شركة الاستضافة]</p>
+      <p><span class="ltr">Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105</span>، الولايات المتحدة.<br>منصة التعلم: <span class="ltr">GitHub Pages</span> (شركة <span class="ltr">GitHub, Inc.</span>) و<span class="ltr">Supabase</span> (خوادم في الاتحاد الأوروبي، أيرلندا).</p>
     </div>
     <div class="only-fr">
       <h3>Éditeur du site</h3>
@@ -1200,11 +1203,11 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Immatriculation</h3>
       <p>[RC] · [ICE] · [IF]</p>
       <h3>Contact</h3>
-      <p>E-mail : info@sprachweg.ma<br>Téléphone : [numéro]</p>
+      <p>E-mail : info@sprachweg.ma<br>Téléphone : +49 178 4331456</p>
       <h3>Responsable de la publication</h3>
-      <p>[Nom]</p>
+      <p>Khalid</p>
       <h3>Hébergeur</h3>
-      <p>[Nom et adresse de l'hébergeur]</p>
+      <p>Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis.<br>Espace d'apprentissage : GitHub Pages (GitHub, Inc.) et Supabase (serveurs dans l'UE, Irlande).</p>
     </div>
     <div class="only-de">
       <h3>Angaben zum Anbieter</h3>
@@ -1212,11 +1215,11 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Registrierung</h3>
       <p>[RC] · [ICE] · [IF]</p>
       <h3>Kontakt</h3>
-      <p>E-Mail: info@sprachweg.ma<br>Telefon: [Nummer]</p>
+      <p>E-Mail: info@sprachweg.ma<br>Telefon: +49 178 4331456</p>
       <h3>Verantwortlich für den Inhalt</h3>
-      <p>[Name]</p>
+      <p>Khalid</p>
       <h3>Hosting</h3>
-      <p>[Name und Adresse des Hosting-Anbieters]</p>
+      <p>Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, USA.<br>Lernbereich: GitHub Pages (GitHub, Inc.) und Supabase (Server in der EU, Irland).</p>
     </div>
   </div>
 </dialog>
@@ -1233,7 +1236,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>لماذا نستعملها</h3>
       <p>فقط للتواصل معك بخصوص التسجيل والحصة التجريبية.</p>
       <h3>كيف تُرسل</h3>
-      <p>تُرسل بيانات الاستمارة إلى بريدنا عبر خدمة Web3Forms. [أضف المزيد إن لزم]</p>
+      <p>تُرسل بيانات الاستمارة إلى بريدنا عبر خدمة Web3Forms.</p>
       <h3>ملفات تعريف الارتباط والتتبّع</h3>
       <p>الموقع الرئيسي لا يستعمل cookies ولا أدوات تتبّع.</p>
       <h3>منصة التعلم (<span class="ltr">lernen.sprachweg.ma</span>)</h3>
@@ -1243,9 +1246,9 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>فيديوهات YouTube</h3>
       <p>في منصة التعلم ندمج فيديوهات من YouTube (شركة Google) بوضع الخصوصية المعزّز (<span class="ltr">youtube-nocookie.com</span>). عند تشغيل الفيديو، يتصل متصفحك بخوادم YouTube، فتستقبل عنوان IP وبيانات تقنية، وقد تحفظ معلومات في متصفحك. يسري على ذلك ما تنص عليه سياسة الخصوصية الخاصة بـ Google.</p>
       <h3>مدة الاحتفاظ</h3>
-      <p>[مدة الاحتفاظ بالبيانات]</p>
+      <p>نحتفظ ببياناتك فقط ما دامت ضرورية. بيانات استمارة التسجيل: إذا لم تسجّل عندنا، نحذفها بعد 12 شهرًا على الأكثر. حسابك في منصة التعلم (إجاباتك، نصوصك، تسجيلاتك الصوتية): نحتفظ به طوال مدة دراستك عندنا، ثم نحذفه بعد 12 شهرًا على الأكثر من نهاية آخر دورة لك. ويمكنك أن تطلب الحذف قبل ذلك في أي وقت.</p>
       <h3>حقوقك</h3>
-      <p>[حقوق الاطلاع والتصحيح والحذف، وطريقة ممارستها — مثلًا وفق القانون 09-08] — راسلنا على <span class="ltr">info@sprachweg.ma</span>.</p>
+      <p>وفق القانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، من حقك أن تعرف ما هي البيانات التي نحتفظ بها عنك، وأن تطلب تصحيحها أو حذفها، وأن تعترض على استعمالها. يكفي أن تراسلنا على <span class="ltr">info@sprachweg.ma</span>، وسنجيبك في أقرب وقت. ويمكنك أيضًا تقديم شكاية إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP).</p>
     </div>
     <div class="only-fr">
       <h3>Données collectées</h3>
@@ -1253,7 +1256,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Finalité</h3>
       <p>Uniquement pour vous contacter au sujet de votre inscription et du cours d'essai.</p>
       <h3>Transmission</h3>
-      <p>Les données du formulaire nous sont envoyées par e-mail via le service Web3Forms. [Compléter si nécessaire]</p>
+      <p>Les données du formulaire nous sont envoyées par e-mail via le service Web3Forms.</p>
       <h3>Cookies et suivi</h3>
       <p>Le site principal n'utilise ni cookies ni outils de suivi.</p>
       <h3>Espace d'apprentissage (lernen.sprachweg.ma)</h3>
@@ -1263,9 +1266,9 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Vidéos YouTube</h3>
       <p>Dans l'espace d'apprentissage, nous intégrons des vidéos YouTube (Google) en mode de confidentialité renforcée (youtube-nocookie.com). Lorsque vous lancez une vidéo, votre navigateur se connecte aux serveurs de YouTube, qui reçoivent votre adresse IP et des données techniques et peuvent enregistrer des informations dans votre navigateur. La politique de confidentialité de Google s'applique.</p>
       <h3>Durée de conservation</h3>
-      <p>[Durée de conservation]</p>
+      <p>Nous conservons vos données uniquement le temps nécessaire. Données du formulaire d'inscription : si vous ne vous inscrivez pas, nous les supprimons au plus tard après 12 mois. Votre compte dans l'espace d'apprentissage (réponses, textes, enregistrements audio) : nous le conservons pendant toute la durée de vos cours, puis nous le supprimons au plus tard 12 mois après la fin de votre dernier cours. Vous pouvez demander la suppression plus tôt à tout moment.</p>
       <h3>Vos droits</h3>
-      <p>[Droits d'accès, de rectification et de suppression, et comment les exercer — p. ex. selon la loi 09-08] — écrivez-nous à info@sprachweg.ma.</p>
+      <p>Conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous avez le droit de savoir quelles données nous conservons sur vous, d'en demander la rectification ou la suppression et de vous opposer à leur utilisation. Il suffit de nous écrire à info@sprachweg.ma ; nous vous répondrons dans les meilleurs délais. Vous pouvez aussi déposer une plainte auprès de la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP).</p>
     </div>
     <div class="only-de">
       <h3>Welche Daten wir erheben</h3>
@@ -1273,7 +1276,7 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>Zweck</h3>
       <p>Ausschließlich, um dich wegen deiner Anmeldung und der Probestunde zu kontaktieren.</p>
       <h3>Übermittlung</h3>
-      <p>Die Formulardaten werden uns über den Dienst Web3Forms per E-Mail zugesandt. [Bei Bedarf ergänzen]</p>
+      <p>Die Formulardaten werden uns über den Dienst Web3Forms per E-Mail zugesandt.</p>
       <h3>Cookies und Tracking</h3>
       <p>Die Hauptseite verwendet weder Cookies noch Tracking-Tools.</p>
       <h3>Lernbereich (lernen.sprachweg.ma)</h3>
@@ -1283,9 +1286,9 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
       <h3>YouTube-Videos</h3>
       <p>Im Lernbereich binden wir Videos von YouTube (Google) im erweiterten Datenschutzmodus ein (youtube-nocookie.com). Wenn du ein Video abspielst, verbindet sich dein Browser mit den Servern von YouTube. Dabei werden deine IP-Adresse und technische Daten übertragen, und YouTube kann Informationen in deinem Browser speichern. Es gilt die Datenschutzerklärung von Google.</p>
       <h3>Speicherdauer</h3>
-      <p>[Speicherdauer]</p>
+      <p>Wir speichern deine Daten nur so lange wie nötig. Daten aus dem Anmeldeformular: Wenn du dich nicht anmeldest, löschen wir sie spätestens nach 12 Monaten. Dein Konto im Lernbereich (Antworten, Texte, Sprachaufnahmen): Wir speichern es während deiner gesamten Kurszeit und löschen es spätestens 12 Monate nach dem Ende deines letzten Kurses. Du kannst die Löschung jederzeit früher verlangen.</p>
       <h3>Deine Rechte</h3>
-      <p>[Rechte auf Auskunft, Berichtigung und Löschung und wie man sie ausübt – z. B. nach Gesetz 09-08] – schreib uns an info@sprachweg.ma.</p>
+      <p>Nach dem marokkanischen Gesetz Nr. 09-08 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten hast du das Recht zu erfahren, welche Daten wir über dich speichern, ihre Berichtigung oder Löschung zu verlangen und ihrer Nutzung zu widersprechen. Schreib uns einfach an info@sprachweg.ma – wir antworten dir so schnell wie möglich. Außerdem kannst du dich bei der marokkanischen Datenschutzbehörde CNDP beschweren.</p>
     </div>
   </div>
 </dialog>
@@ -1297,40 +1300,34 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
   </div>
   <div class="modal-body">
     <div class="only-ar">
-      <h3>التسجيل</h3>
-      <p>[شروط التسجيل وتأكيد المقعد في الفوج]</p>
       <h3>الدفع</h3>
-      <p>عبر رابط دفع آمن بالبطاقة البنكية، باليورو أو ما يعادله. [مواعيد الدفع]</p>
+      <p>الدفع بالدرهم المغربي فقط.</p>
       <h3>الحضور والغياب</h3>
-      <p>الحصص مباشرة ولا يتم تسجيلها. [ما يحدث عند الغياب]</p>
-      <h3>الاسترجاع</h3>
-      <p>[سياسة الاسترجاع]</p>
-      <h3>الإلغاء أو التوقف</h3>
-      <p>[شروط الإلغاء]</p>
+      <p>الحصص مباشرة ولا يتم تسجيلها.</p>
+      <h3>الاسترجاع والإلغاء</h3>
+      <p>نريدك أن تسجّل عندنا وأنت مرتاح البال. ما دمت لم تحضر أي حصة بعد، يمكنك في أي وقت أن تلغي تسجيلك ونردّ لك المبلغ الذي دفعته كاملًا، بدون أي سؤال. بعد حضورك الحصة الأولى من الدورة، لا يعود استرجاع المبلغ ممكنًا.</p>
+      <p>هذا ينطبق على كل العروض، أيًّا كان ما دفعته: الشهر، أو المستوى الكامل، أو البرنامج كاملًا. الحصة التجريبية المجانية لا تُحتسب.</p>
+      <p>للإلغاء، يكفي أن تراسلنا على <span class="ltr">info@sprachweg.ma</span> أو على واتساب.</p>
     </div>
     <div class="only-fr">
-      <h3>Inscription</h3>
-      <p>[Conditions d'inscription et de confirmation de la place]</p>
       <h3>Paiement</h3>
-      <p>Par lien de paiement sécurisé, par carte bancaire, en euros ou l'équivalent. [Échéances]</p>
+      <p>Le paiement se fait uniquement en dirhams marocains (MAD).</p>
       <h3>Présence et absences</h3>
-      <p>Les cours sont en direct et ne sont pas enregistrés. [En cas d'absence]</p>
-      <h3>Remboursement</h3>
-      <p>[Politique de remboursement]</p>
-      <h3>Annulation</h3>
-      <p>[Conditions d'annulation]</p>
+      <p>Les cours sont en direct et ne sont pas enregistrés.</p>
+      <h3>Remboursement et annulation</h3>
+      <p>Nous voulons que vous vous inscriviez l'esprit tranquille. Tant que vous n'avez assisté à aucun cours, vous pouvez annuler votre inscription à tout moment : nous vous remboursons intégralement, sans poser de questions. Une fois que vous avez assisté au premier cours de la formation, le remboursement n'est plus possible.</p>
+      <p>Cela vaut pour toutes les offres, quel que soit le montant payé : un mois, un niveau complet ou le programme complet. Le cours d'essai gratuit n'est pas compté.</p>
+      <p>Pour annuler, écrivez-nous simplement à info@sprachweg.ma ou sur WhatsApp.</p>
     </div>
     <div class="only-de">
-      <h3>Anmeldung</h3>
-      <p>[Bedingungen für die Anmeldung und die Bestätigung des Platzes]</p>
       <h3>Zahlung</h3>
-      <p>Über einen sicheren Zahlungslink, per Bankkarte, in Euro oder dem Gegenwert. [Zahlungstermine]</p>
+      <p>Die Zahlung erfolgt nur in marokkanischen Dirham (MAD).</p>
       <h3>Anwesenheit und Fehlzeiten</h3>
-      <p>Der Unterricht findet live statt und wird nicht aufgezeichnet. [Bei Fehlzeiten]</p>
-      <h3>Erstattung</h3>
-      <p>[Erstattungsbedingungen]</p>
-      <h3>Kündigung</h3>
-      <p>[Kündigungsbedingungen]</p>
+      <p>Der Unterricht findet live statt und wird nicht aufgezeichnet.</p>
+      <h3>Erstattung und Kündigung</h3>
+      <p>Du sollst dich ganz entspannt bei uns anmelden. Solange du noch an keiner Unterrichtsstunde teilgenommen hast, kannst du deine Anmeldung jederzeit stornieren – wir erstatten dir den vollen Betrag, ohne Fragen. Sobald du an der ersten Stunde des Kurses teilgenommen hast, ist keine Erstattung mehr möglich.</p>
+      <p>Das gilt für alle Angebote, egal was du bezahlt hast: einen Monat, ein komplettes Niveau oder das komplette Programm. Die kostenlose Probestunde zählt nicht mit.</p>
+      <p>Zum Stornieren schreib uns einfach an info@sprachweg.ma oder per WhatsApp.</p>
     </div>
   </div>
 </dialog>
@@ -1346,7 +1343,6 @@ html[dir="rtl"] .field input[type="tel"], html[dir="rtl"] .field input[type="ema
    ===================================================================== */
 const WEB3FORMS_ACCESS_KEY = "1a53ea16-ea78-4cbb-8004-2a74875cccf5";   // مفتاح Web3Forms — الطلبات تصل إلى info@sprachweg.ma
 const WHATSAPP_NUMBER      = "491784331456";     // +49 178 4331456 — اتركه فارغًا لإخفاء أزرار واتساب
-const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية الفوج الأول (بتوقيت Africa/Casablanca)
 /* ===================================================================== */
 
 (function () {
@@ -1465,20 +1461,6 @@ const GIFT_LAST_DAY        = "2027-01-15";       // آخر يوم لهدية ا�
   nav.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); });
   });
-
-  /* ---------- هدية الفوج الأول: تختفي بعد GIFT_LAST_DAY 23:59 بتوقيت الدار البيضاء ---------- */
-  (function () {
-    var today;
-    try {
-      var p = {};
-      new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit" })
-        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      today = p.year + "-" + p.month + "-" + p.day;
-    } catch (e) {               // احتياط: المغرب = UTC+1 في يناير
-      today = new Date(Date.now() + 3600000).toISOString().slice(0, 10);
-    }
-    if (today > GIFT_LAST_DAY) document.getElementById("giftBanner").hidden = true;
-  })();
 
   /* ---------- أزرار "اختر هذا العرض" تختار العرض في الاستمارة ---------- */
   var offerSel = document.getElementById("f-offer");
